@@ -11,6 +11,18 @@ function sendEvent(eventName: string, params: Record<string, unknown>) {
 }
 
 // ── Affiliate Link Click ─────────────────────────────────────
+/**
+ * Event name for a product-widget click. Widgets also link to brand sites and
+ * unpartnered stores; those are outbound_click, not affiliate_link_click, so the
+ * key event only counts links that can earn. Without a parseable href we keep
+ * the legacy affiliate_link_click.
+ */
+export function widgetClickEventName(
+  resolved: ReturnType<typeof resolveLink>,
+): 'affiliate_link_click' | 'outbound_click' {
+  return resolved?.event === 'outbound_click' ? 'outbound_click' : 'affiliate_link_click';
+}
+
 export function trackAffiliateClick({
   productName,
   brand,
@@ -43,7 +55,7 @@ export function trackAffiliateClick({
   }
   const fromUrl = resolved && !/_unknown$|^none$/.test(resolved.retailer) ? resolved.retailer : '';
 
-  sendEvent('affiliate_link_click', {
+  sendEvent(widgetClickEventName(resolved), {
     product_name: productName || '',
     brand: brand || '',
     price: typeof price === 'string' ? price : price || 0,
