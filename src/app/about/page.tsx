@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'About Regi | InvestedLuxury',
-    description: 'Not here to convince you to buy anything. Just here to tell you the truth about what I did - and didn\'t.',
+    description: 'Not here to convince you to buy anything. Just here to share what turned out to be worth it, and what didn\'t.',
     type: 'website',
     url: 'https://investedluxury.com/about',
     siteName: 'InvestedLuxury',
@@ -29,7 +29,7 @@ export default function AboutPage() {
             The Art of <span className="text-gold">Invested</span> Living
           </h1>
           <p className="text-body-lg text-charcoal max-w-2xl mx-auto">
-            Not here to convince you to buy anything. Just here to tell you the truth about what I did - and didn't.
+            Not here to convince you to buy anything. Just here to share what turned out to be worth it, and what didn't.
           </p>
         </div>
       </section>
@@ -41,15 +41,15 @@ export default function AboutPage() {
             <h2 className="font-serif text-headline text-black mb-6">Who I Am</h2>
             <div className="article-content">
               <p>
-                I'm Regi. I've been buying luxury pieces for years. Some held their value. Some I still reach for a decade later. Others were expensive lessons.
+                I'm Regi. For me, luxury is less about owning things and more about living well.
               </p>
               <p>
-                Based in Europe. Obsessed with quality. Skeptical of trends. That's enough.
+                I've been buying luxury pieces for years. Some held their value. Some I still reach for a decade later. Others were expensive lessons. Along the way I learned that the best purchases aren't always the most expensive ones. They're the ones that keep adding something to your life long after the receipt is gone.
               </p>
 
               <h2>Why This Site Exists</h2>
               <p>
-                In a world of fast fashion and fleeting trends, I wanted a space for people who think differently about what they buy. People who understand that the pieces we choose should bring joy not just today, but for years to come, and ideally, hold or increase their value along the way.
+                I wanted a space for people who think a little differently about how they spend, both their money and their time. People who want the things they choose, and the places they go, to bring joy not just today, but for years to come.
               </p>
               <p>
                 I got tired of luxury content that reads like advertising. Reviews from people who never actually lived with what they're recommending. "Investment piece" thrown around for things that won't hold value past next season.
@@ -60,7 +60,7 @@ export default function AboutPage() {
 
               <h2>What You'll Find Here</h2>
               <p>
-                From <Link href="/fashion/bags" className="text-gold hover:underline">designer handbags</Link> and <Link href="/fashion/watches" className="text-gold hover:underline">timepieces</Link> to <Link href="/fashion/quiet-luxury" className="text-gold hover:underline">quiet luxury essentials</Link> - the full spectrum of pieces that are actually worth your money. I go beyond <Link href="/fashion" className="text-gold hover:underline">fashion</Link> to cover the broader luxury <Link href="/lifestyle" className="text-gold hover:underline">lifestyle</Link>: <Link href="/lifestyle/hotels" className="text-gold hover:underline">hotels</Link> that create lasting memories, <Link href="/lifestyle/art-photography" className="text-gold hover:underline">art</Link> that appreciates in value, and the <Link href="/wellness" className="text-gold hover:underline">wellness practices</Link> that invest in your most valuable asset - yourself.
+                The pieces, places, and experiences that make life richer: <Link href="/fashion/bags" className="text-gold hover:underline">designer handbags</Link> and <Link href="/fashion/watches" className="text-gold hover:underline">timepieces</Link>, <Link href="/fashion/quiet-luxury" className="text-gold hover:underline">quiet luxury essentials</Link>, <Link href="/lifestyle/hotels" className="text-gold hover:underline">hotels</Link> and <Link href="/lifestyle" className="text-gold hover:underline">travel</Link> worth the trip, <Link href="/lifestyle/art-photography" className="text-gold hover:underline">art</Link> worth living with, and the <Link href="/wellness" className="text-gold hover:underline">wellness habits</Link> that invest in the one asset that matters most, yourself.
               </p>
               <p>
                 Every guide, review, and recommendation is written with one question in mind: Is this truly worth it?
@@ -69,7 +69,7 @@ export default function AboutPage() {
                 If I loved something, I'll tell you why. If I regretted it, you'll know. If I returned it after two weeks, I'll explain what went wrong.
               </p>
               <p>
-                Whether you're new to luxury or a seasoned collector, the <Link href="/guides" className="text-gold hover:underline">in-depth guides</Link> here provide the insights you need to make informed decisions.
+                Whether you're new to luxury or have been at it for years, the goal of every <Link href="/guides" className="text-gold hover:underline">guide</Link> here is the same: to help you spend on what actually makes your life better.
               </p>
 
               <h2>My Promise</h2>
@@ -77,10 +77,10 @@ export default function AboutPage() {
                 I use affiliate links. I'm not going to pretend otherwise. What I won't do is recommend something just because it pays well.
               </p>
               <p>
-                I conduct thorough research, and I share my honest opinions, even when that means recommending against a popular piece. You can trust me because I tell you what you need to hear, not what brands want me to say.
+                I do the research, and I share my honest opinion, even when that means recommending against a popular piece. I'll tell you what I'd tell a friend, not what brands want me to say.
               </p>
               <p className="text-charcoal">
-                - R.
+                Regi S.
               </p>
 
               <h2 id="affiliate-disclosure">Affiliate Disclosure</h2>
@@ -118,9 +118,9 @@ export default function AboutPage() {
               <div className="w-16 h-16 mx-auto mb-4 flex items-center justify-center border border-gold">
                 <span className="font-serif text-2xl text-gold">02</span>
               </div>
-              <h3 className="font-serif text-title text-black mb-2">Quality</h3>
+              <h3 className="font-serif text-title text-black mb-2">Lasting Value</h3>
               <p className="text-body text-charcoal">
-                Only pieces that meet rigorous standards for craftsmanship and lasting value.
+                Pieces and experiences that are made well and stay worth it, long after the first time.
               </p>
             </div>
 
@@ -142,7 +142,7 @@ export default function AboutPage() {
         <div className="container-luxury text-center">
           <h2 className="font-serif text-headline text-black mb-4">Start Exploring</h2>
           <p className="text-body text-charcoal mb-8 max-w-xl mx-auto">
-            Ready to discover what's actually worth your investment?
+            Ready to find what's actually worth it for you?
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link 
