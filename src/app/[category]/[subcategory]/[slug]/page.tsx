@@ -12,7 +12,7 @@
 
 
 import { Metadata } from 'next'
-import { retailerLabelFromUrl } from '@/lib/affiliateLinks'
+import { retailerLabelFromUrl, resolveLink } from '@/lib/affiliateLinks'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { client } from '@/sanity/lib/client'
 import { urlFor, ogImageUrl } from '@/sanity/lib/image'
@@ -227,16 +227,35 @@ function formatPrice(price?: number | null, currency: string = 'USD') {
 function transformProductData(product: any) {
   if (!product) return null
   
-  const retailers = product.affiliateLinks?.filter((link: any) => !link.isResale) || []
-  const resaleRetailers = product.affiliateLinks?.filter((link: any) => link.isResale) || []
-  
-  // Pick the primary URL: explicit isPrimary first, then any non-placeholder URL.
-  // This ensures Pass 4's Mytheresa link (added with isPrimary: true) is used
-  // instead of the legacy retailer[0] (e.g. ysl.com homepage).
   const PLACEHOLDER_URLS = ['', 'https://www.mytheresa.com/', 'https://mytheresa.com/']
   const isValidLink = (link: any) =>
     link?.url && !PLACEHOLDER_URLS.includes(link.url)
-  
+
+  // Every buy placement (QuickBuyCard "Shop at", the specs box, StickyBuyBar)
+  // takes the FIRST retailer in this array. Legacy products often list the
+  // brand site or an unpartnered store first and the paid link later, so the
+  // top button skipped the affiliate link. Rank: explicit isPrimary, then any
+  // affiliate link, then other valid links, then placeholders. Stable within a tier.
+  const isAffiliateUrl = (link: any) => {
+    if (!isValidLink(link)) return false
+    if (link.isAffiliate) return true
+    try {
+      return resolveLink(new URL(link.url), null, 'investedluxury.com')?.event === 'affiliate_link_click'
+    } catch {
+      return false
+    }
+  }
+  const rank = (link: any) =>
+    !isValidLink(link) ? 3 : link.isPrimary ? 0 : isAffiliateUrl(link) ? 1 : 2
+  const byRank = (links: any[]): any[] =>
+    links
+      .map((link, i) => ({ link, i }))
+      .sort((a, b) => rank(a.link) - rank(b.link) || a.i - b.i)
+      .map(({ link }) => link)
+
+  const retailers: any = byRank(product.affiliateLinks?.filter((link: any) => !link.isResale) || [])
+  const resaleRetailers: any = byRank(product.affiliateLinks?.filter((link: any) => link.isResale) || [])
+
   const primaryRetailer =
     retailers.find((link: any) => link.isPrimary && isValidLink(link)) ||
     retailers.find(isValidLink) ||
