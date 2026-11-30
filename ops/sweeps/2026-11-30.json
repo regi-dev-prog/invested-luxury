@@ -1,0 +1,309 @@
+{
+  "sweep": "2026-11-30",
+  "changes": [
+    {
+      "type": "article_text",
+      "article": "carolyn-bessette-kennedy-sunglasses",
+      "field": "body",
+      "find": "you can buy it right now for $520",
+      "replace": "you can buy it right now for $580",
+      "substantive": true,
+      "reason": "Selima Optique Aldo now $580 on the US storefront (was $520)",
+      "source": "https://selimaoptique.com/products/aldo",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "carolyn-bessette-kennedy-sunglasses",
+      "field": "body",
+      "find": "my actual take on whether $520 makes sense",
+      "replace": "my actual take on whether $580 makes sense",
+      "substantive": true,
+      "reason": "Selima price now $580",
+      "source": "https://selimaoptique.com/products/aldo",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "carolyn-bessette-kennedy-sunglasses",
+      "field": "body",
+      "find": "not as a criticism but as a practical thing to know before spending $520",
+      "replace": "not as a criticism but as a practical thing to know before spending $580",
+      "substantive": true,
+      "reason": "Selima price now $580",
+      "source": "https://selimaoptique.com/products/aldo",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "carolyn-bessette-kennedy-sunglasses",
+      "field": "body",
+      "find": "Price is listed as $520 on the site ,  verify at selimaoptique.com/products/carolyn before publishing since I couldn't confirm directly.",
+      "replace": "Price is listed as $580 on the site.",
+      "substantive": true,
+      "reason": "Selima Carolyn now $580; also removes an editor note that was published in the body",
+      "source": "https://selimaoptique.com/products/carolyn",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "carolyn-bessette-kennedy-sunglasses",
+      "field": "body",
+      "find": "The $520 Selima is the genuine article.",
+      "replace": "The $580 Selima is the genuine article.",
+      "substantive": true,
+      "reason": "Selima price now $580",
+      "source": "https://selimaoptique.com/products/aldo",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "carolyn-bessette-kennedy-sunglasses",
+      "field": "body",
+      "find": "Then the Selima at $520.",
+      "replace": "Then the Selima at $580.",
+      "substantive": true,
+      "reason": "Selima price now $580",
+      "source": "https://selimaoptique.com/products/aldo",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "carolyn-bessette-kennedy-sunglasses",
+      "field": "body",
+      "find": "works out to around $0.28 a day. That's what makes $520 defensible",
+      "replace": "works out to around $0.32 a day. That's what makes $580 defensible",
+      "substantive": true,
+      "reason": "Cost per day recalculated: $580 over 5 years (1,825 days) = $0.32",
+      "source": "https://selimaoptique.com/products/aldo",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "product_price",
+      "product": "product-selima-aldo",
+      "price": 580,
+      "reason": "US price increase, was 520",
+      "source": "https://selimaoptique.com/products/aldo",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "product_price",
+      "product": "product-selima-carolyn",
+      "price": 580,
+      "reason": "US price increase, was 520",
+      "source": "https://selimaoptique.com/products/carolyn",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "product_price",
+      "product": "product-selima-cbk",
+      "price": 580,
+      "reason": "US price increase, was 520",
+      "source": "https://selimaoptique.com/products/cbk",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "therealreal-vs-fashionphile-vs-vestiaire-collective",
+      "field": "body",
+      "find": "They pay 12 percent in selling fees plus 3 percent processing (they raised fees from 10 to 12 percent in July 2025, so if you've read a comparison citing 10 percent it's out of date).",
+      "replace": "They pay 17 percent in selling fees plus 3 percent processing on most items (Vestiaire raised the US selling fee to 17 percent for items listed from October 15, 2026, so if you've read a comparison citing 10 or 12 percent it's out of date).",
+      "substantive": true,
+      "reason": "Vestiaire US selling fee is now 17% (items $75 to $15,000) plus 3% processing, for items listed from Oct 15, 2026",
+      "source": "https://faq.vestiairecollective.com/hc/en-us/articles/24659638721425-Seller-Selling-Fees",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "therealreal-vs-fashionphile-vs-vestiaire-collective",
+      "field": "body",
+      "find": "To net $1,700 on a bag, a Vestiaire seller lists at $1,980.",
+      "replace": "A Vestiaire seller who lists at $1,980 nets about $1,584 after fees.",
+      "substantive": true,
+      "reason": "Net payout recalculated at 20% total fees",
+      "source": "https://faq.vestiairecollective.com/hc/en-us/articles/24659638721425-Seller-Selling-Fees",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "therealreal-vs-fashionphile-vs-vestiaire-collective",
+      "field": "body",
+      "find": "Vestiaire: list at $2,000, keep $1,700 after 15 percent in fees. Price at $1,800 to attract buyers faster and keep $1,530.",
+      "replace": "Vestiaire: list at $2,000, keep $1,600 after 20 percent in fees. Price at $1,800 to attract buyers faster and keep $1,440.",
+      "substantive": true,
+      "reason": "Net payout recalculated at 20% total fees",
+      "source": "https://faq.vestiairecollective.com/hc/en-us/articles/24659638721425-Seller-Selling-Fees",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "therealreal-vs-fashionphile-vs-vestiaire-collective",
+      "field": "body",
+      "find": "list higher to net their target after 15 percent in fees",
+      "replace": "list higher to net their target after 20 percent in fees",
+      "substantive": true,
+      "reason": "Total Vestiaire fees now 20%",
+      "source": "https://faq.vestiairecollective.com/hc/en-us/articles/24659638721425-Seller-Selling-Fees",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "best-cashmere-investment-guide",
+      "field": "body",
+      "find": "But the Shrunken Cashmere Crew at $265 is legitimately nice.",
+      "replace": "But the Shrunken Cashmere Crew at $295 is legitimately nice.",
+      "substantive": true,
+      "reason": "Guest in Residence Shrunken Crew now $295 (USD storefront, in stock)",
+      "source": "https://guestinresidence.com/search?q=shrunken+crew&type=product",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "best-cashmere-investment-guide",
+      "field": "body",
+      "find": "Loro Piana's Baby Cashmere Twelve Scarf at $995",
+      "replace": "Loro Piana's Baby Cashmere Twelve Scarf at $1,060",
+      "substantive": true,
+      "reason": "Loro Piana Twelve Scarf now $1,060 on the US site",
+      "source": "https://us.loropiana.com/en/search?q=twelve%20scarf",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "product_price",
+      "product": "product-gir-shrunken-crew",
+      "price": 295,
+      "reason": "Price increase, was 265",
+      "source": "https://guestinresidence.com/search?q=shrunken+crew&type=product",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "product_price",
+      "product": "product-loro-piana-baby-cashmere-scarf",
+      "price": 1060,
+      "reason": "Price increase, was 995",
+      "source": "https://us.loropiana.com/en/search?q=twelve%20scarf",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "best-investment-bags-2026",
+      "field": "body",
+      "find": "Dior Lady Dior Medium (around $6,500,",
+      "replace": "Dior Lady Dior Medium (around $6,700,",
+      "substantive": true,
+      "reason": "Medium Lady Dior listed at $6,700 on dior.com",
+      "source": "https://www.dior.com/en_us/fashion/products/M0565ONGE_M900",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "best-investment-bags-2026",
+      "field": "body",
+      "find": "$4,000 - $4,600",
+      "replace": "around $4,750",
+      "substantive": true,
+      "reason": "Classique Triomphe in calfskin now $4,750 on celine.com",
+      "source": "https://celine.com/en-us/celine-shop-women/handbags/triomphe/classique-triomphe-bag-in-natural-calfskin-187363BFN.04LU.html",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "best-investment-bags-2026",
+      "field": "body",
+      "find": "$4,000-$4,600, resale 60-75%",
+      "replace": "around $4,750, resale 60-75%",
+      "substantive": true,
+      "reason": "Classique Triomphe in calfskin now $4,750 on celine.com",
+      "source": "https://celine.com/en-us/celine-shop-women/handbags/triomphe/classique-triomphe-bag-in-natural-calfskin-187363BFN.04LU.html",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "toteme-bag-review",
+      "field": "body",
+      "find": " (around $2,890), and about a third of a Bottega Veneta Andiamo ($4,100)",
+      "replace": " (from around $3,650), and about a quarter of a Bottega Veneta Small Andiamo ($5,200)",
+      "substantive": true,
+      "reason": "Comparison prices updated: cheapest Margaux on therow.com US is the Soft Margaux 10 at $3,650; Andiamo Small is $5,200 (Mini $4,500)",
+      "source": "https://www.bottegaveneta.com/en-us/search?q=andiamo",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "farfetch-promo-code",
+      "field": "body",
+      "find": "you get 10% off your next purchase. They get 10% off theirs.",
+      "replace": "you get 10% off your next purchase (15% if you're Silver tier or above in Farfetch Access). They get a first-order discount code of their own.",
+      "substantive": true,
+      "reason": "Farfetch referral reward is now 10% for Bronze and 15% for Silver and above",
+      "source": "https://www.farfetch.com/promotion-terms-and-conditions",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "farfetch-promo-code",
+      "field": "body",
+      "find": "At that point the $200 threshold becomes irrelevant",
+      "replace": "At that point the $400 threshold becomes irrelevant",
+      "substantive": false,
+      "reason": "Internal consistency: the body states the free shipping threshold as $400 everywhere else",
+      "source": "https://www.farfetch.com/promotion-terms-and-conditions",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "farfetch-promo-code",
+      "field": "body",
+      "find": "Which makes the $200 threshold basically irrelevant",
+      "replace": "Which makes the $400 threshold basically irrelevant",
+      "substantive": false,
+      "reason": "Internal consistency: the body states the free shipping threshold as $400 everywhere else",
+      "source": "https://www.farfetch.com/promotion-terms-and-conditions",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "four-seasons-vs-ritz-carlton",
+      "field": "body",
+      "find": "Ritz-Carlton Club Level costs $50 to $350 extra a night depending on where and when.",
+      "replace": "Ritz-Carlton Club Level costs $50 to $600-plus extra a night depending on where and when.",
+      "substantive": true,
+      "reason": "Club Level premiums now range about $52 to $624 a night, $200 to $300 most common",
+      "source": "https://onemileatatime.com/guides/ritz-carlton-club-lounges/",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "four-seasons-vs-ritz-carlton",
+      "field": "body",
+      "find": "Costs 50 to 350 extra per night depending on where and when.",
+      "replace": "Costs $50 to $600-plus extra per night depending on where and when.",
+      "substantive": true,
+      "reason": "Club Level premium range updated; adds missing dollar signs",
+      "source": "https://onemileatatime.com/guides/ritz-carlton-club-lounges/",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "art-investment-firms",
+      "field": "body",
+      "find": "Gallery purchases skip the 20 to 25% auction premium entirely.",
+      "replace": "Gallery purchases skip the 27 to 29% auction premium entirely.",
+      "substantive": true,
+      "reason": "Lowest-tier buyer's premium now 27% to 29% (Christie's 27% to $1.5M, Sotheby's 28% to $2M, Phillips 29% to $2M)",
+      "source": "https://www.grossmanllp.com/strongspring-2026-auction-season-examining-recent-changes-in-buyers-premiumsstrong",
+      "capturedAt": "2026-11-30"
+    },
+    {
+      "type": "article_text",
+      "article": "is-art-a-good-investment-2026",
+      "field": "body",
+      "find": "auction house buyer's premium usually runs 20-26%",
+      "replace": "auction house buyer's premium usually runs 27-29% on lots under $1.5 million to $2 million",
+      "substantive": true,
+      "reason": "Lowest-tier buyer's premium now 27% to 29% at the three major houses",
+      "source": "https://www.grossmanllp.com/strongspring-2026-auction-season-examining-recent-changes-in-buyers-premiumsstrong",
+      "capturedAt": "2026-11-30"
+    }
+  ]
+}
