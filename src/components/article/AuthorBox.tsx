@@ -1,9 +1,9 @@
 import Image from 'next/image'
-import Link from 'next/link'
 
+// No /author route exists, so the box is never a link (a /author/<slug>
+// link 404'd in Search Console).
 interface AuthorBoxProps {
   name?: string
-  slug?: string
   image?: string
   bio?: string
   credentials?: string
@@ -11,7 +11,6 @@ interface AuthorBoxProps {
 
 export default function AuthorBox({
   name,
-  slug,
   image,
   bio,
   credentials,
@@ -56,13 +55,7 @@ export default function AuthorBox({
 
   return (
     <div className="border-t border-b border-gray-200 py-8 my-10">
-      {slug ? (
-        <Link href={`/author/${slug}`} className="block hover:opacity-80 transition-opacity">
-          <AuthorContent />
-        </Link>
-      ) : (
-        <AuthorContent />
-      )}
+      <AuthorContent />
     </div>
   )
 }
