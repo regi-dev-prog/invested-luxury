@@ -31,6 +31,11 @@ const nextConfig = {
         permanent: true,
       },
 
+      // Author pages don't exist (bylines are organizations). The old
+      // Article schema emitted /author/<slug>; Google still recrawls it.
+      { source: '/author', destination: '/about', permanent: true },
+      { source: '/author/:slug*', destination: '/about', permanent: true },
+
       // =====================================================================
       // 2. SUBCATEGORIES WITHOUT PARENT (e.g. /bags → /fashion/bags)
       // =====================================================================
