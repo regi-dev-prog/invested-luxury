@@ -1,0 +1,331 @@
+{
+  "sweep": "2026-12-07",
+  "changes": [
+    {
+      "type": "article_text",
+      "article": "the-row-shoes-guide",
+      "field": "body",
+      "find": "Canal loafer, $890 to $1,290",
+      "replace": "Canal loafer, $990 to $1,190",
+      "substantive": true,
+      "reason": "therow.com US: Canal Slip On suede $990, leather $1,190 (was $890 to $1,290)",
+      "source": "https://www.therow.com/products/canal-slip-on-mud-brown",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "the-row-shoes-guide",
+      "field": "body",
+      "find": "The buy: $890 suede slip-on",
+      "replace": "The buy: $990 suede slip-on",
+      "substantive": true,
+      "reason": "Canal suede slip-on now $990 on therow.com US",
+      "source": "https://www.therow.com/products/canal-slip-on-mud-brown",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "the-row-shoes-guide",
+      "field": "body",
+      "find": "The $1,200 smooth leather is the better long-term piece",
+      "replace": "The $1,190 smooth leather is the better long-term piece",
+      "substantive": true,
+      "reason": "Canal leather slip-on $1,190 on therow.com US",
+      "source": "https://www.therow.com/products/canal-slip-on-black-5",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "the-row-shoes-guide",
+      "field": "body",
+      "find": "Cost-per-wear at $1,200 over 200 wears is $6 per wear",
+      "replace": "Cost-per-wear at $1,190 over 200 wears is about $6 per wear",
+      "substantive": true,
+      "reason": "CPW recalculated at $1,190",
+      "source": "https://www.therow.com/products/canal-slip-on-black-5",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "the-row-shoes-guide",
+      "field": "body",
+      "find": "Cost-per-wear at $1,200 over 30 wears is $40 per wear",
+      "replace": "Cost-per-wear at $1,190 over 30 wears is about $40 per wear",
+      "substantive": true,
+      "reason": "CPW recalculated at $1,190",
+      "source": "https://www.therow.com/products/canal-slip-on-black-5",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "the-row-shoes-guide",
+      "field": "body",
+      "find": "Canal suede slip-on, $890",
+      "replace": "Canal suede slip-on, $990",
+      "substantive": true,
+      "reason": "Canal suede slip-on now $990",
+      "source": "https://www.therow.com/products/canal-slip-on-mud-brown",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "the-row-shoes-guide",
+      "field": "body",
+      "find": "Canal smooth leather loafer, $1,200",
+      "replace": "Canal smooth leather loafer, $1,190",
+      "substantive": true,
+      "reason": "Canal leather slip-on now $1,190",
+      "source": "https://www.therow.com/products/canal-slip-on-black-5",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "polene-bags-guide",
+      "field": "body",
+      "find": "The Numéro Neuf, $540, turning up around $562 to $665.",
+      "replace": "The Numéro Neuf, now $610 new (it was $540 when these listings were pulled), turning up around $562 to $665.",
+      "substantive": true,
+      "reason": "Polène US: Numéro Neuf now $610 (was $540); the resale band no longer sits fully above retail",
+      "source": "https://eng.polene-paris.com/products/numero-neuf-textured-black",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "product_price",
+      "product": "product-polene-numero-un",
+      "price": 580,
+      "reason": "Numéro Un (textured) now $580 on Polène US; $470 is now the Numéro Un Nano",
+      "source": "https://eng.polene-paris.com/collections/numero-un",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "saint-laurent-bags-guide",
+      "field": "body",
+      "find": "Sac de Jour Nano, black or beige calfskin, $2,700.",
+      "replace": "Sac de Jour Nano, black or beige calfskin, $2,950.",
+      "substantive": true,
+      "reason": "ysl.com US: Sac de Jour Nano in smooth leather now $2,950 (was $2,700)",
+      "source": "https://www.ysl.com/en-us/pr/sac-de-jour-in-smooth-leather-nano-39203502G9W1000.html",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "product_price",
+      "product": "product-ysl-sac-de-jour-nano",
+      "price": 2950,
+      "reason": "Sac de Jour Nano smooth leather now $2,950 on ysl.com US",
+      "source": "https://www.ysl.com/en-us/pr/sac-de-jour-in-smooth-leather-nano-39203502G9W1000.html",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "bottega-veneta-bag-guide",
+      "field": "body",
+      "find": "$2,500 for a Mini Jodie in black calfskin.",
+      "replace": "$3,200 for a Mini Jodie in black calfskin.",
+      "substantive": true,
+      "reason": "bottegaveneta.com US: Mini Jodie now $3,200 (was $2,500)",
+      "source": "https://www.bottegaveneta.com/en-us/search?q=jodie",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "product_price",
+      "product": "product-bv-mini-jodie",
+      "price": 3200,
+      "reason": "Mini Jodie now $3,200 on bottegaveneta.com US",
+      "source": "https://www.bottegaveneta.com/en-us/search?q=jodie",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "product_price",
+      "product": "product-withings-body-scan",
+      "price": 499.95,
+      "reason": "Withings Body Scan (v1) now $499.95 on withings.com US (was $399.95)",
+      "source": "https://www.withings.com/en-us/collections/body-scan",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "Prices verified from ringconcierge.com, March 2026.",
+      "replace": "Prices verified from ringconcierge.com, December 2026 (regular prices; a 20% off sale was running when we checked).",
+      "substantive": true,
+      "reason": "Re-verified all listed prices",
+      "source": "https://ringconcierge.com/products/mini-diamond-tennis-bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "(the bestseller, $12 million in sales to date) at $898",
+      "replace": "(the bestseller, $12 million in sales to date) at $1,098",
+      "substantive": true,
+      "reason": "Mini Diamond Tennis Bracelet regular price now $1,098 (was $898)",
+      "source": "https://ringconcierge.com/products/mini-diamond-tennis-bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "Mini Bezel Tennis Bracelet at $998",
+      "replace": "Mini Bezel Tennis Bracelet at $1,298",
+      "substantive": true,
+      "reason": "Bezel Mini Diamond Tennis Bracelet regular price $1,298",
+      "source": "https://ringconcierge.com/products/bezel-mini-diamond-tennis-bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "Classic Diamond Tennis Bracelet at $1,998",
+      "replace": "Classic Diamond Tennis Bracelet at $2,498",
+      "substantive": true,
+      "reason": "Classic Diamond Tennis Bracelet regular price from $2,498",
+      "source": "https://ringconcierge.com/products/classic-diamond-tennis-bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "Bezel Diamond Tennis Bracelet at $2,148.",
+      "replace": "Bezel Diamond Tennis Bracelet at $2,848.",
+      "substantive": true,
+      "reason": "Bezel Diamond Tennis Bracelet regular price from $2,848",
+      "source": "https://ringconcierge.com/products/classic-bezel-set-diamond-tennis-bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "Luxe Diamond Tennis Necklace at $3,998",
+      "replace": "Luxe Diamond Tennis Necklace at $5,198",
+      "substantive": true,
+      "reason": "Luxe Diamond Tennis Necklace regular price from $5,198",
+      "source": "https://ringconcierge.com/products/luxe-diamond-tennis-necklace",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "Diamond Station Stackable Ring at $298",
+      "replace": "Diamond Station Stackable Ring at $358",
+      "substantive": true,
+      "reason": "Diamond Station Stackable Ring regular price $358",
+      "source": "https://ringconcierge.com/products/diamond-station-stackable-ring",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "Open Diamond Wrap Ring at $499",
+      "replace": "Open Diamond Wrap Ring at $598",
+      "substantive": true,
+      "reason": "Open Diamond Wrap Ring regular price $598",
+      "source": "https://ringconcierge.com/products/open-diamond-wrap-ring",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "A Mini Diamond Tennis Bracelet at $898 in solid 14K gold",
+      "replace": "A Mini Diamond Tennis Bracelet at $1,098 in solid 14K gold",
+      "substantive": true,
+      "reason": "Mini bracelet now $1,098",
+      "source": "https://ringconcierge.com/products/mini-diamond-tennis-bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "But it means the $898 tennis bracelet",
+      "replace": "But it means the $1,098 tennis bracelet",
+      "substantive": true,
+      "reason": "Mini bracelet now $1,098",
+      "source": "https://ringconcierge.com/products/mini-diamond-tennis-bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "The Mini Diamond Tennis Bracelet at $898 in solid gold",
+      "replace": "The Mini Diamond Tennis Bracelet at $1,098 in solid gold",
+      "substantive": true,
+      "reason": "Mini bracelet now $1,098",
+      "source": "https://ringconcierge.com/products/mini-diamond-tennis-bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "The stacking rings at $298-$499",
+      "replace": "The stacking rings at $358-$598",
+      "substantive": true,
+      "reason": "Stacking ring regular prices $358 and $598",
+      "source": "https://ringconcierge.com/products/diamond-station-stackable-ring",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "I genuinely don't know if I'd buy the $2,148 Bezel",
+      "replace": "I genuinely don't know if I'd buy the $2,848 Bezel",
+      "substantive": true,
+      "reason": "Bezel bracelet from $2,848",
+      "source": "https://ringconcierge.com/products/classic-bezel-set-diamond-tennis-bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "the Mini Diamond Tennis Bracelet at $898, which has generated",
+      "replace": "the Mini Diamond Tennis Bracelet at $1,098, which has generated",
+      "substantive": true,
+      "reason": "Mini bracelet now $1,098",
+      "source": "https://ringconcierge.com/products/mini-diamond-tennis-bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "Stacking rings in the $298-$499 range",
+      "replace": "Stacking rings in the $358-$598 range",
+      "substantive": true,
+      "reason": "Stacking ring regular prices $358 and $598",
+      "source": "https://ringconcierge.com/products/diamond-station-stackable-ring",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "before you drop $900 on a tennis bracelet",
+      "replace": "before you drop $1,100 on a tennis bracelet",
+      "substantive": true,
+      "reason": "Mini bracelet now $1,098",
+      "source": "https://ringconcierge.com/products/mini-diamond-tennis-bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "product_price",
+      "product": "product-mini-diamond-tennis-bracelet",
+      "price": 1098,
+      "reason": "Mini Diamond Tennis Bracelet regular price $1,098 on ringconcierge.com (20% off sale running at capture)",
+      "source": "https://ringconcierge.com/products/mini-diamond-tennis-bracelet",
+      "capturedAt": "2026-12-07"
+    }
+  ]
+}
