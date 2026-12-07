@@ -99,6 +99,94 @@
       "reason": "James Allen closed; Brilliant Earth is the replacement pick (Regi, 2026-12-07)",
       "source": "https://www.brilliantearth.com/7-in.-Certified-Lab-Diamond-Classic-Tennis-Bracelet-(2-ct.-tw.)-14K-Gold-BE5DTBS702LC/",
       "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "tiffany-t-vs-cartier-love",
+      "field": "body",
+      "find": "run a Smile Bracelet at $1,375",
+      "replace": "run a Smile Bracelet at $1,500",
+      "substantive": true,
+      "reason": "Tiffany T Smile Bracelet (yellow or rose gold) now $1,500 on tiffany.com US",
+      "source": "https://www.tiffany.com/search/?q=smile%20bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "tiffany-t-bracelet-guide",
+      "field": "body",
+      "find": "The Tiffany T Smile Bracelet at $1,375 is where",
+      "replace": "The Tiffany T Smile Bracelet at $1,500 is where",
+      "substantive": true,
+      "reason": "Smile Bracelet now $1,500",
+      "source": "https://www.tiffany.com/search/?q=smile%20bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "tiffany-t-bracelet-guide",
+      "field": "body",
+      "find": "Under $2,000: the Smile at $1,375.",
+      "replace": "Under $2,000: the Smile at $1,500.",
+      "substantive": true,
+      "reason": "Smile Bracelet now $1,500",
+      "source": "https://www.tiffany.com/search/?q=smile%20bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "tiffany-t-bracelet-guide",
+      "field": "body",
+      "find": "The Tiffany T Smile Bracelet starts at $1,375 in 18k yellow or rose gold",
+      "replace": "The Tiffany T Smile Bracelet starts at $1,500 in 18k yellow or rose gold",
+      "substantive": true,
+      "reason": "Smile Bracelet now $1,500",
+      "source": "https://www.tiffany.com/search/?q=smile%20bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "best-investment-bags-2026",
+      "field": "body",
+      "find": "Louis Vuitton Neverfull MM ($2,030 retail)",
+      "replace": "Louis Vuitton Neverfull MM ($2,240 retail)",
+      "substantive": true,
+      "reason": "Neverfull MM $2,240 on us.louisvuitton.com (confirms last week's secondary-source figure)",
+      "source": "https://us.louisvuitton.com/eng-us/search/neverfull",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "best-investment-bags-2026",
+      "field": "body",
+      "find": "LV Neverfull: $2,030-$2,350",
+      "replace": "LV Neverfull: $2,240-$2,310",
+      "substantive": true,
+      "reason": "Neverfull MM $2,240, GM $2,310 on us.louisvuitton.com",
+      "source": "https://us.louisvuitton.com/eng-us/search/neverfull",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "best-investment-bags-2026",
+      "field": "body",
+      "find": "Price: $2,030 - $2,350",
+      "replace": "Price: $2,240 - $2,310",
+      "substantive": true,
+      "reason": "Neverfull MM $2,240, GM $2,310 on us.louisvuitton.com",
+      "source": "https://us.louisvuitton.com/eng-us/search/neverfull",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "cartier-love-bracelet-guide",
+      "field": "body",
+      "find": "US retail as of March 2026: $7,950",
+      "replace": "US retail as of December 2026 (unchanged since March): $7,950",
+      "substantive": false,
+      "reason": "Re-verified on cartier.com US: Love Classic yellow/rose gold still $7,950",
+      "source": "https://www.cartier.com/en-us/jewelry/bracelets/love/",
+      "capturedAt": "2026-12-07"
     }
   ]
 }
