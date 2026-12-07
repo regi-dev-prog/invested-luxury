@@ -1,0 +1,192 @@
+{
+  "sweep": "2026-12-07",
+  "changes": [
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "Tennis necklaces: Mini Diamond Tennis Necklace at $898",
+      "replace": "Tennis necklaces: Mini Diamond Tennis Necklace at $3,498",
+      "substantive": true,
+      "reason": "Mini Diamond Tennis Necklace regular price $3,498 on ringconcierge.com (confirmed by Regi as the product meant)",
+      "source": "https://ringconcierge.com/products/mini-diamond-tennis-necklace",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "Mini Diamond Tennis Necklace at $898.",
+      "replace": "Mini Diamond Tennis Necklace at $3,498.",
+      "substantive": true,
+      "reason": "Mini Diamond Tennis Necklace regular price $3,498",
+      "source": "https://ringconcierge.com/products/mini-diamond-tennis-necklace",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "The tennis bracelets and necklaces at $898-$1,998",
+      "replace": "The tennis bracelets and necklaces at $1,098-$3,498",
+      "substantive": true,
+      "reason": "Range now runs from the Mini bracelet ($1,098) to the Mini necklace ($3,498)",
+      "source": "https://ringconcierge.com/products/mini-diamond-tennis-necklace",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "A Tiffany Smile Bracelet at $1,375",
+      "replace": "A Tiffany T Smile Bracelet at $1,500",
+      "substantive": true,
+      "reason": "Tiffany T Smile Bracelet in yellow gold now $1,500 on tiffany.com US",
+      "source": "https://www.tiffany.com/search/?q=smile%20bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "ring-concierge-reviews",
+      "field": "body",
+      "find": "Ring Concierge equivalent at $998",
+      "replace": "Ring Concierge equivalent at $1,298",
+      "substantive": true,
+      "reason": "Bezel Mini Diamond Tennis Bracelet regular price $1,298",
+      "source": "https://ringconcierge.com/products/bezel-mini-diamond-tennis-bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "tennis-necklace-guide",
+      "field": "body",
+      "find": "Ring Concierge also makes a Mini from $3,448",
+      "replace": "Ring Concierge also makes a Mini from $3,498",
+      "substantive": true,
+      "reason": "Mini Diamond Tennis Necklace regular price $3,498 on ringconcierge.com",
+      "source": "https://ringconcierge.com/products/mini-diamond-tennis-necklace",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "best-diamond-tennis-bracelet",
+      "field": "body",
+      "find": "a lab-grown 4-carat from James Allen last year. About $1,800.",
+      "replace": "a lab-grown 4-carat from James Allen last year (James Allen has since closed its site and folded into Blue Nile). About $1,800.",
+      "substantive": true,
+      "reason": "James Allen site closed by Signet; jamesallen.com redirects to Blue Nile (checked 2026-12-07)",
+      "source": "https://rapaport.com/news/signet-to-close-james-allen-e-commerce-site/",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "best-diamond-tennis-bracelet",
+      "field": "body",
+      "find": "One to two carats in 14K gold, James Allen has a 4ct lab-grown from around $1,200, Brilliant Earth and Mejuri are in this range too.",
+      "replace": "One to two carats in 14K gold: Brilliant Earth's 2 ct certified lab diamond tennis bracelet is $1,795, and Mejuri is in this range too.",
+      "substantive": true,
+      "reason": "James Allen closed; Brilliant Earth 2 ct lab tennis bracelet (7 in., 14K) is $1,795 on the US site",
+      "source": "https://www.brilliantearth.com/7-in.-Certified-Lab-Diamond-Classic-Tennis-Bracelet-(2-ct.-tw.)-14K-Gold-BE5DTBS702LC/",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "best-diamond-tennis-bracelet",
+      "field": "body",
+      "find": "lab-grown, probably from James Allen, probably in the $2,000 range",
+      "replace": "lab-grown, probably the Brilliant Earth 2 ct at $1,795",
+      "substantive": true,
+      "reason": "James Allen closed; Brilliant Earth is the replacement pick (Regi, 2026-12-07)",
+      "source": "https://www.brilliantearth.com/7-in.-Certified-Lab-Diamond-Classic-Tennis-Bracelet-(2-ct.-tw.)-14K-Gold-BE5DTBS702LC/",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "tiffany-t-vs-cartier-love",
+      "field": "body",
+      "find": " at $1,375 next to the Wire",
+      "replace": " at $1,500 next to the Wire",
+      "substantive": true,
+      "reason": "Tiffany T Smile Bracelet (yellow or rose gold) now $1,500 on tiffany.com US",
+      "source": "https://www.tiffany.com/search/?q=smile%20bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "tiffany-t-bracelet-guide",
+      "field": "body",
+      "find": " at $1,375 is where most people start",
+      "replace": " at $1,500 is where most people start",
+      "substantive": true,
+      "reason": "Smile Bracelet now $1,500",
+      "source": "https://www.tiffany.com/search/?q=smile%20bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "tiffany-t-bracelet-guide",
+      "field": "body",
+      "find": "Under $2,000: the Smile at $1,375.",
+      "replace": "Under $2,000: the Smile at $1,500.",
+      "substantive": true,
+      "reason": "Smile Bracelet now $1,500",
+      "source": "https://www.tiffany.com/search/?q=smile%20bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "tiffany-t-bracelet-guide",
+      "field": "body",
+      "find": "The Tiffany T Smile Bracelet starts at $1,375 in 18k yellow or rose gold",
+      "replace": "The Tiffany T Smile Bracelet starts at $1,500 in 18k yellow or rose gold",
+      "substantive": true,
+      "reason": "Smile Bracelet now $1,500",
+      "source": "https://www.tiffany.com/search/?q=smile%20bracelet",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "best-investment-bags-2026",
+      "field": "body",
+      "find": "Louis Vuitton Neverfull MM ($2,030 retail)",
+      "replace": "Louis Vuitton Neverfull MM ($2,240 retail)",
+      "substantive": true,
+      "reason": "Neverfull MM $2,240 on us.louisvuitton.com (confirms last week's secondary-source figure)",
+      "source": "https://us.louisvuitton.com/eng-us/search/neverfull",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "best-investment-bags-2026",
+      "field": "body",
+      "find": "$2,030-$2,350, resale 70-80%",
+      "replace": "$2,240-$2,310, resale 70-80%",
+      "substantive": true,
+      "reason": "Neverfull MM $2,240, GM $2,310 on us.louisvuitton.com",
+      "source": "https://us.louisvuitton.com/eng-us/search/neverfull",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "best-investment-bags-2026",
+      "field": "body",
+      "find": "$2,030 - $2,350",
+      "replace": "$2,240 - $2,310",
+      "substantive": true,
+      "reason": "Neverfull MM $2,240, GM $2,310 on us.louisvuitton.com",
+      "source": "https://us.louisvuitton.com/eng-us/search/neverfull",
+      "capturedAt": "2026-12-07"
+    },
+    {
+      "type": "article_text",
+      "article": "cartier-love-bracelet-guide",
+      "field": "body",
+      "find": "US retail as of March 2026: $7,950",
+      "replace": "US retail as of December 2026 (unchanged since March): $7,950",
+      "substantive": false,
+      "reason": "Re-verified on cartier.com US: Love Classic yellow/rose gold still $7,950",
+      "source": "https://www.cartier.com/en-us/jewelry/bracelets/love/",
+      "capturedAt": "2026-12-07"
+    }
+  ]
+}
