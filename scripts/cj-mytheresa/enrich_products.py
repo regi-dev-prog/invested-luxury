@@ -13,8 +13,18 @@ PASS 2 — IMAGE AUTO-FETCH
   upload to Sanity assets, attach as the product's primary image.
   Never overwrites existing images (Midjourney editorial shots stay).
 
+PASS 5 — ARTICLE BODY LINKS
+  Wrap raw Mytheresa (CJ) and Sailo (AWIN) links in article bodies.
+
 PASS 3 — REVALIDATION
   Discover articles affected by mutated products, hit /api/revalidate.
+
+PASS 6 — AUDIT
+  Count affiliate links still unwrapped (Mytheresa, Sailo, Villiers without
+  id=5TVVOU). Any left after a full --apply run fails the job.
+
+A CJ auth preflight runs before Pass 2 and Pass 4. If CJ_PAT is rejected,
+those passes are skipped and the job fails, so GitHub emails the owner.
 
 Exit codes:
   0 = success (even if some entries needed review)
@@ -760,6 +770,196 @@ def run_opportunity_pass(products: list[dict], dry_run: bool, limit: int | None)
 
 
 # ---------------------------------------------------------------------------
+# CJ auth preflight
+# ---------------------------------------------------------------------------
+
+
+def cj_preflight() -> str | None:
+    """Make one cheap CJ call. Returns an error string if CJ_PAT is missing or
+    rejected (HTTP 401/403), else None.
+
+    Without this, an expired CJ_PAT makes every lookup in Pass 2 and Pass 4
+    log "no CJ match" and the run still exits 0. That is what happened from
+    2026-11-10: a month of green runs with no images and no new links.
+    """
+    from cj_search import search_product
+    try:
+        search_product("Prada", advertiser="us", limit=1)
+    except Exception as e:
+        msg = str(e)
+        if "CJ_PAT" in msg or "HTTP 401" in msg or "HTTP 403" in msg:
+            return msg
+        log(f"  (CJ preflight non-auth error, continuing: {msg[:200]})")
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Pass 5 — Article body link wrapping (Mytheresa via CJ, Sailo via AWIN)
+# ---------------------------------------------------------------------------
+
+AWIN_SAILO_MID = "92667"
+AWIN_AFF_ID = "2829242"
+CJ_DOMAINS = ("anrdoezrs.net", "tkqlhce.com", "dpbolvw.net", "jdoqocy.com", "kqzyfj.com")
+VILLIERS_ID = "5TVVOU"
+
+
+def _host(url: str) -> str:
+    try:
+        return urllib.parse.urlparse(url).netloc.lower()
+    except Exception:
+        return ""
+
+
+def classify_affiliate_url(url: str | None) -> str | None:
+    """'mytheresa-raw' | 'sailo-raw' | 'villiers-raw' | None (wrapped or not affiliate)."""
+    if not url:
+        return None
+    h = _host(url)
+    if h.endswith("mytheresa.com") and not is_placeholder(url):
+        return "mytheresa-raw"
+    if h.endswith("sailo.com"):
+        return "sailo-raw"
+    if h.endswith("villiers.ai") and f"id={VILLIERS_ID}" not in url:
+        return "villiers-raw"
+    return None
+
+
+def wrap_sailo(target: str, slug: str, clickref2: str) -> str:
+    return (
+        "https://www.awin1.com/cread.php"
+        f"?awinmid={AWIN_SAILO_MID}&awinaffid={AWIN_AFF_ID}"
+        f"&clickref={slug}&clickref2={clickref2}&clickref3=site"
+        f"&ued={urllib.parse.quote(target, safe='')}"
+    )
+
+
+def _sailo_clickref2(url: str, block_index: int, block_text: str) -> str:
+    if block_text.strip().lower().startswith("sources"):
+        return "sources-list"
+    if "/boats/" in url:
+        return f"body-p{block_index}-listing"
+    if "/boat-rentals/" in url:
+        return f"body-p{block_index}-city"
+    return f"body-p{block_index}-page"
+
+
+ARTICLES_WITH_RAW_BODY_LINKS_GROQ = """
+*[_type == "article"
+  && count(body[].markDefs[
+      defined(href) && (
+        (href match "*mytheresa.com*"
+          && !(href match "*anrdoezrs.net*") && !(href match "*tkqlhce.com*")
+          && !(href match "*dpbolvw.net*") && !(href match "*jdoqocy.com*")
+          && !(href match "*kqzyfj.com*"))
+        || (href match "*sailo.com*" && !(href match "*awin1.com*"))
+      )
+  ]) > 0
+] { _id, _rev, "slug": slug.current, body }
+"""
+
+
+def run_body_link_pass(dry_run: bool) -> dict:
+    """Wrap raw Mytheresa and Sailo links inside article bodies (published
+    docs and drafts). Text is never touched, only markDefs[].href."""
+    articles = sanity_query(ARTICLES_WITH_RAW_BODY_LINKS_GROQ) or []
+    stats = {"articles": 0, "links": 0, "article_ids": []}
+    mutations = []
+    for a in articles:
+        slug = a.get("slug") or a["_id"].replace("drafts.", "").replace("article-", "")
+        changed = 0
+        for i, block in enumerate(a.get("body") or [], 1):
+            text = "".join(c.get("text", "") for c in block.get("children", []) or [])
+            for md in block.get("markDefs", []) or []:
+                href = md.get("href") or ""
+                kind = classify_affiliate_url(href)
+                if kind == "mytheresa-raw":
+                    md["href"] = wrap_url(href, f"il-{slug}")
+                elif kind == "sailo-raw":
+                    md["href"] = wrap_sailo(href, slug, _sailo_clickref2(href, i, text))
+                else:
+                    continue
+                changed += 1
+                log(f"  {a['_id']} p{i}: {href[:80]} → wrapped")
+        if changed:
+            stats["articles"] += 1
+            stats["links"] += changed
+            stats["article_ids"].append(a["_id"].replace("drafts.", ""))
+            mutations.append({"patch": {"id": a["_id"], "ifRevisionID": a["_rev"],
+                                        "set": {"body": a["body"]}}})
+    if mutations:
+        log(f"Calling Sanity for {len(mutations)} articles (dryRun={dry_run})…")
+        sanity_mutate(mutations, dry_run=dry_run)
+    return stats
+
+
+def article_paths_for_ids(article_ids: set[str]) -> list[str]:
+    if not article_ids:
+        return []
+    ids_str = ",".join(f'"{x}"' for x in sorted(article_ids))
+    groq = (
+        f'*[_id in [{ids_str}] && defined(slug.current)]{{'
+        '"slug": slug.current, '
+        '"categorySlug": coalesce(categories[0]->slug.current, ""), '
+        '"parentSlug": coalesce(categories[0]->parentCategory->slug.current, "")'
+        '}'
+    )
+    out = set()
+    for a in sanity_query(groq) or []:
+        if a.get("parentSlug") and a.get("categorySlug") and a.get("slug"):
+            out.add(f"/{a['parentSlug']}/{a['categorySlug']}/{a['slug']}")
+    return sorted(out)
+
+
+# ---------------------------------------------------------------------------
+# Pass 6 — Audit (fails the run if anything is left unwrapped)
+# ---------------------------------------------------------------------------
+
+
+def run_audit() -> dict:
+    docs = sanity_query(
+        '*[_type in ["article", "product"]]{_id, _type, '
+        '"hrefs": body[].markDefs[].href, "urls": affiliateLinks[].url, '
+        '"hasImage": defined(images[0])}'
+    ) or []
+    raw: dict[str, list[str]] = {}
+    mytheresa_products_without_image = 0
+    for d in docs:
+        links = (d.get("hrefs") or []) + (d.get("urls") or [])
+        for u in links:
+            kind = classify_affiliate_url(u)
+            if kind:
+                raw.setdefault(kind, []).append(f"{d['_id']}: {u[:120]}")
+        if (d["_type"] == "product" and not d.get("hasImage")
+                and any("mytheresa" in (u or "") for u in (d.get("urls") or []))):
+            mytheresa_products_without_image += 1
+    return {
+        "raw_links": {k: len(v) for k, v in raw.items()},
+        "raw_examples": {k: v[:10] for k, v in raw.items()},
+        "mytheresa_products_without_image": mytheresa_products_without_image,
+    }
+
+
+def write_step_summary(summary: dict, audit: dict | None) -> None:
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path:
+        return
+    lines = ["## Enrich products", ""]
+    if summary["errors"]:
+        lines += ["### ❌ Errors", ""] + [f"- {e[:300]}" for e in summary["errors"]] + [""]
+    if audit:
+        lines += ["### Audit", "",
+                  f"- Unwrapped affiliate links: {sum(audit['raw_links'].values())} {audit['raw_links']}",
+                  f"- Mytheresa products without image: {audit['mytheresa_products_without_image']}",
+                  ""]
+        for kind, ex in audit["raw_examples"].items():
+            lines += [f"**{kind}**", ""] + [f"- `{e}`" for e in ex] + [""]
+    lines += ["<details><summary>Full summary</summary>", "", "```json",
+              json.dumps(summary, indent=2, default=str)[:20000], "```", "</details>"]
+    with open(path, "a") as f:
+        f.write("\n".join(lines) + "\n")
+
+
+# ---------------------------------------------------------------------------
 # Pass 3 — Revalidation
 # ---------------------------------------------------------------------------
 
@@ -870,6 +1070,36 @@ def main() -> int:
         summary["errors"].append(f"pass1: {e}")
 
     # ============================================================
+    # PASS 5 — Article body links (Mytheresa → CJ, Sailo → AWIN)
+    # ============================================================
+    log("")
+    log("=" * 70)
+    log("PASS 5 — Article body link wrapping")
+    log("=" * 70)
+    body_article_ids: set[str] = set()
+    try:
+        bstats = run_body_link_pass(args.dry_run)
+        body_article_ids = set(bstats.pop("article_ids"))
+        summary["body_links"] = bstats
+        log(f"  Body link pass stats: {bstats}")
+    except Exception as e:
+        log(f"  ✗ Pass 5 failed: {e}")
+        summary["errors"].append(f"pass5: {e}")
+
+    # ============================================================
+    # CJ auth preflight — Pass 2 and Pass 4 both depend on CJ_PAT
+    # ============================================================
+    cj_error = cj_preflight()
+    if cj_error:
+        log("")
+        log(f"✗ CJ auth failed: {cj_error[:200]}")
+        log("  Renew CJ_PAT at developers.cj.com and update the repo secret.")
+        log("  Skipping Pass 2 and Pass 4.")
+        summary["errors"].append(f"cj_auth: {cj_error[:200]}")
+        args.skip_images = True
+        args.skip_opportunity = True
+
+    # ============================================================
     # PASS 2 — Image auto-fetch
     # ============================================================
     if args.skip_images:
@@ -928,11 +1158,12 @@ def main() -> int:
         log("  (skipping revalidate in --dry-run mode)")
     elif not secret:
         log("  (REVALIDATE_SECRET not set — skipping revalidate)")
-    elif not mutated_doc_ids:
-        log("  (no products mutated — nothing to revalidate)")
+    elif not mutated_doc_ids and not body_article_ids:
+        log("  (nothing mutated — nothing to revalidate)")
     else:
         log(f"Discovering articles using {len(mutated_doc_ids)} mutated products…")
-        paths = find_affected_article_paths(mutated_doc_ids)
+        paths = sorted(set(find_affected_article_paths(mutated_doc_ids))
+                       | set(article_paths_for_ids(body_article_ids)))
         summary["revalidate"]["paths"] = len(paths)
         log(f"Found {len(paths)} affected article paths")
         if paths:
@@ -942,11 +1173,37 @@ def main() -> int:
     # ============================================================
     # Summary
     # ============================================================
+    # ============================================================
+    # PASS 6 — Audit
+    # ============================================================
+    log("")
+    log("=" * 70)
+    log("PASS 6 — Audit")
+    log("=" * 70)
+    audit = None
+    try:
+        if not args.dry_run:
+            time.sleep(3)  # let writes settle before re-reading
+        audit = run_audit()
+        summary["audit"] = {k: v for k, v in audit.items() if k != "raw_examples"}
+        total_raw = sum(audit["raw_links"].values())
+        log(f"  Unwrapped affiliate links: {total_raw} {audit['raw_links']}")
+        log(f"  Mytheresa products without image: {audit['mytheresa_products_without_image']}")
+        for kind, ex in audit["raw_examples"].items():
+            for e in ex:
+                log(f"    {kind}: {e}")
+        if total_raw and args.apply and args.limit is None:
+            summary["errors"].append(f"audit: {total_raw} unwrapped affiliate links remain")
+    except Exception as e:
+        log(f"  ✗ Audit failed: {e}")
+        summary["errors"].append(f"audit: {e}")
+
     log("")
     log("=" * 70)
     log("SUMMARY")
     log("=" * 70)
     log(json.dumps(summary, indent=2))
+    write_step_summary(summary, audit)
 
     return 1 if summary["errors"] else 0
 
