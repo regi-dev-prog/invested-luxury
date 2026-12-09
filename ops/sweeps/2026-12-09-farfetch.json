@@ -1,0 +1,104 @@
+{
+  "sweep": "2026-12-09",
+  "changes": [
+    {
+      "type": "article_text",
+      "article": "farfetch-promo-code",
+      "field": "body",
+      "find": "Everything verified as of March 2026.",
+      "replace": "Codes rotate faster than any guide can keep up with, so check the live terms on Farfetch's promotions page before you order.",
+      "substantive": true,
+      "reason": "Page is stamped updated Nov 30 but claims everything was verified in March; Farfetch's own promotion terms show codes running in short, dated windows",
+      "source": "https://www.farfetch.com/pl/promotion-terms-and-conditions",
+      "capturedAt": "2026-12-09"
+    },
+    {
+      "type": "article_text",
+      "article": "farfetch-promo-code",
+      "field": "body",
+      "find": "Codes NC10FF and NC15FF are both currently active, but with different scopes. NC15FF covers selected full-price styles for new customers. NC10FF is specifically for first app orders. Minimum spend applies to both, full-price items only.",
+      "replace": "Named codes come and go. Farfetch's own promotion terms listed NC10FF as a 10% code for a new customer's first app order, full-price items only, running July 23 to August 6, 2026. So treat any code you see quoted, including NC15FF, as time-limited, and check Farfetch's promotions terms page before you rely on it.",
+      "substantive": true,
+      "reason": "Claimed both codes were currently active; Farfetch terms show NC10FF as a dated first-app-order promotion",
+      "source": "https://www.farfetch.com/pl/promotion-terms-and-conditions",
+      "capturedAt": "2026-12-09"
+    },
+    {
+      "type": "article_text",
+      "article": "farfetch-promo-code",
+      "field": "body",
+      "find": "Current Farfetch Promo Codes (Verified March 12, 2026)",
+      "replace": "Farfetch Promo Codes Seen in 2026 (and Why They Expire)",
+      "substantive": false,
+      "reason": "Heading claimed codes were current and verified in March on a page stamped updated Nov 30",
+      "source": "https://www.farfetch.com/pl/promotion-terms-and-conditions",
+      "capturedAt": "2026-12-09"
+    },
+    {
+      "type": "article_text",
+      "article": "farfetch-promo-code",
+      "field": "body",
+      "find": "and the AW25 sale section runs up to 70% off with no code needed.",
+      "replace": "and the sale section needs no code at all, though how deep it goes changes through the season.",
+      "substantive": true,
+      "reason": "AW25 sale reference is a season out of date",
+      "source": "https://www.farfetch.com/ae/orders-and-shipping/",
+      "capturedAt": "2026-12-09"
+    },
+    {
+      "type": "article_text",
+      "article": "farfetch-promo-code",
+      "field": "body",
+      "find": "Meaning duties and import taxes are baked into the price you see at checkout.",
+      "replace": "Meaning import duties are included in the price you see at checkout. US sales tax is a separate line: Farfetch's delivery page says domestic taxes for US customers are calculated and shown separately during checkout.",
+      "substantive": true,
+      "reason": "Farfetch states US domestic taxes are presented separately at checkout",
+      "source": "https://www.farfetch.com/ae/orders-and-shipping/",
+      "capturedAt": "2026-12-09"
+    },
+    {
+      "type": "article_text",
+      "article": "farfetch-promo-code",
+      "field": "body",
+      "find": "minimum purchase required (varies by region, typically $100-$200 for US)",
+      "replace": "minimum purchase of USD $145 in Farfetch's promotion terms, varies by region",
+      "substantive": true,
+      "reason": "FAQ gave $100-$200 while the body says $145; Farfetch promotion terms list a USD $145 threshold",
+      "source": "https://www.farfetch.com/eg/promotion-terms-and-conditions",
+      "capturedAt": "2026-12-09"
+    },
+    {
+      "type": "article_text",
+      "article": "farfetch-promo-code",
+      "field": "body",
+      "find": "NC10FF has been the common one, though it rotates.",
+      "replace": "The exact code rotates. (NC10FF, which often gets quoted as the newsletter code, was actually Farfetch's first-app-order code in summer 2026.)",
+      "substantive": true,
+      "reason": "FAQ called NC10FF the newsletter code; Farfetch terms list it as a first-app-order code",
+      "source": "https://www.farfetch.com/pl/promotion-terms-and-conditions",
+      "capturedAt": "2026-12-09"
+    },
+    {
+      "type": "article_text",
+      "article": "farfetch-promo-code",
+      "field": "body",
+      "find": "Minimum purchase required (varies, typically around $100-$200 for US orders).",
+      "replace": "The US minimum in Farfetch's promotion terms is $145.",
+      "substantive": true,
+      "reason": "Align the FAQ minimum with Farfetch's published USD $145 threshold",
+      "source": "https://www.farfetch.com/eg/promotion-terms-and-conditions",
+      "capturedAt": "2026-12-09"
+    },
+    {
+      "type": "article_text",
+      "article": "farfetch-promo-code",
+      "field": "body",
+      "find": "Codes NC10FF and NC15FF have both been active, but the app discount doesn't actually require a code. It just applies.",
+      "replace": "Sometimes it applies on its own, and in some promotion windows Farfetch has run it as a code instead (NC10FF for 10% in summer 2026). If nothing comes off at checkout, look for the current code in the app.",
+      "substantive": true,
+      "reason": "FAQ said the app discount never needs a code; Farfetch terms show a code-based first-app-order promotion",
+      "source": "https://www.farfetch.com/pl/promotion-terms-and-conditions",
+      "capturedAt": "2026-12-09"
+    }
+  ]
+}
