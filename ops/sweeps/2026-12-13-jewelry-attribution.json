@@ -1,0 +1,38 @@
+{
+  "sweep": "2026-12-13-jewelry-attribution",
+  "changes": [
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "Same ring retails for $3,800 now.",
+      "replace": "Same ring retails for $3,800 now, according to Luxury Columnist's five-year study of jewelry retail prices.",
+      "substantive": false,
+      "reason": "Attribution: these figures come from Luxury Columnist's jewelry price study",
+      "source": "https://luxurycolumnist.com/good-investment-jewelry-pieces/",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "Resale sits around $2,800, which is roughly 75% of current retail but actually more than she paid, so she's technically up.",
+      "replace": "The same study puts resale around $2,800, roughly 75% of current retail but more than she paid, so she's technically up. Our own December 2026 Fashionphile data is less generous: B.zero1 rings list at a median 50% of retail.",
+      "substantive": false,
+      "reason": "Attribution: these figures come from Luxury Columnist's jewelry price study",
+      "source": "https://luxurycolumnist.com/good-investment-jewelry-pieces/",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "The Coco Crush collection has appreciated about 36% over five years, from $11,500 to roughly $15,750 for the bracelet.",
+      "replace": "The Coco Crush bracelet's retail price rose about 36% over five years, from $11,500 to roughly $15,750, according to Luxury Columnist's jewelry price study.",
+      "substantive": false,
+      "reason": "Attribution: these figures come from Luxury Columnist's jewelry price study",
+      "source": "https://luxurycolumnist.com/good-investment-jewelry-pieces/",
+      "capturedAt": "2026-12-13"
+    }
+  ]
+}
