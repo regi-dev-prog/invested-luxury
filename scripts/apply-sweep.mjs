@@ -12,6 +12,9 @@
  *                  string field such as excerpt). The string must occur exactly once.
  *   product_price  set a product's price and priceLastVerified, and append to
  *                  priceHistory.
+ *   table_cell     replace one cell of a table block in an article's body. The row is
+ *                  matched by its first cell, the column by its header (first row),
+ *                  and `find` must equal the cell's current text.
  *
  * An article that receives a change marked substantive gets updatedAt set to
  * the apply time, which also feeds the sitemap lastmod.
@@ -45,13 +48,22 @@ const key = () => Math.random().toString(36).slice(2, 14)
 
 export function validateChange(c) {
   const errs = []
-  if (!['article_text', 'product_price'].includes(c.type)) errs.push(`unknown type "${c.type}"`)
+  if (!['article_text', 'product_price', 'table_cell'].includes(c.type)) errs.push(`unknown type "${c.type}"`)
   if (!c.source || !/^https?:\/\//.test(c.source)) errs.push('source must be a URL')
   if (!c.capturedAt || !/^\d{4}-\d{2}-\d{2}$/.test(c.capturedAt)) errs.push('capturedAt must be YYYY-MM-DD')
   if (!c.reason) errs.push('reason is required')
   if (c.type === 'article_text') {
     if (!c.article) errs.push('article (slug) is required')
     if (!c.find || typeof c.find !== 'string') errs.push('find is required')
+    if (typeof c.replace !== 'string') errs.push('replace is required')
+    if (c.find === c.replace) errs.push('find and replace are identical')
+    if (/—/.test(c.replace || '')) errs.push('replace contains an em dash')
+  }
+  if (c.type === 'table_cell') {
+    if (!c.article) errs.push('article (slug) is required')
+    if (!c.row || typeof c.row !== 'string') errs.push('row (first cell text) is required')
+    if (!c.column || typeof c.column !== 'string') errs.push('column (header text) is required')
+    if (typeof c.find !== 'string') errs.push('find (current cell text) is required')
     if (typeof c.replace !== 'string') errs.push('replace is required')
     if (c.find === c.replace) errs.push('find and replace are identical')
     if (/—/.test(c.replace || '')) errs.push('replace contains an em dash')
@@ -128,6 +140,33 @@ export function replaceInDoc(doc, field, find, replace) {
   return {doc: next, status: 'ok'}
 }
 
+/**
+ * Replace one cell in a table block of the body. The row is the one whose first
+ * cell equals `row`; the column is the header (first row) cell equal to `column`.
+ * Returns {doc, status, detail} with the same statuses as replaceInDoc.
+ */
+export function replaceTableCell(doc, {row, column, find, replace}) {
+  const next = structuredClone(doc)
+  const hits = []
+  for (const block of next.body || []) {
+    if (block?._type !== 'table' || !Array.isArray(block.rows) || !block.rows.length) continue
+    const header = block.rows[0]?.cells || []
+    const col = header.findIndex((h) => String(h).trim() === column)
+    if (col === -1) continue
+    for (const r of block.rows.slice(1)) {
+      if (Array.isArray(r?.cells) && String(r.cells[0]).trim() === row) hits.push({r, col})
+    }
+  }
+  if (!hits.length) return {doc, status: 'missing', detail: `no table row "${row}" with column "${column}"`}
+  if (hits.length > 1) return {doc, status: 'ambiguous', detail: `found ${hits.length} matching rows`}
+  const {r, col} = hits[0]
+  const current = r.cells[col]
+  if (current === replace) return {doc, status: 'already', detail: 'cell already has the new value'}
+  if (current !== find) return {doc, status: 'missing', detail: `cell is "${current}", expected "${find}"`}
+  r.cells[col] = replace
+  return {doc: next, status: 'ok'}
+}
+
 export function applyPrice(doc, {price, capturedAt, source}) {
   const next = structuredClone(doc)
   if (next.price === price && next.priceLastVerified === capturedAt) {
@@ -194,7 +233,7 @@ for (const file of files) {
       results.push({file, i, c, status: 'invalid', detail: errs.join('; ')})
       continue
     }
-    const target = c.type === 'article_text' ? `article:${c.article}` : `product:${c.product}`
+    const target = c.type === 'product_price' ? `product:${c.product}` : `article:${c.article}`
     if (!groups.has(target)) groups.set(target, [])
     groups.get(target).push({i, c})
   }
@@ -220,7 +259,9 @@ for (const file of files) {
       const r =
         c.type === 'article_text'
           ? replaceInDoc(doc, c.field || 'body', c.find, c.replace)
-          : applyPrice(doc, c)
+          : c.type === 'table_cell'
+            ? replaceTableCell(doc, c)
+            : applyPrice(doc, c)
       results.push({file, i, c, status: r.status, detail: r.detail || ''})
       if (r.status === 'ok') {
         doc = r.doc
@@ -266,7 +307,9 @@ for (const r of results) {
   const what =
     r.c.type === 'article_text'
       ? `"${String(r.c.find).slice(0, 60)}" to "${String(r.c.replace).slice(0, 60)}"${r.c.substantive ? ' (substantive)' : ''}`
-      : `price ${r.c.price}`
+      : r.c.type === 'table_cell'
+        ? `table ${r.c.row} / ${r.c.column}: "${r.c.find}" to "${r.c.replace}"${r.c.substantive ? ' (substantive)' : ''}`
+        : `price ${r.c.price}`
   lines.push(`| ${r.i + 1} | ${tgt} | ${what.replace(/\|/g, '/')} | ${icon[r.status]} | ${(r.detail || '').replace(/\|/g, '/')} |`)
 }
 const bad = results.filter((r) => ['missing', 'ambiguous', 'split', 'invalid', 'write-failed'].includes(r.status))
