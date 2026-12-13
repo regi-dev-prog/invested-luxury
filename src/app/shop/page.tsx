@@ -65,7 +65,9 @@ export const dynamic = "force-dynamic";
 export default async function ShopPage() {
   let rawProducts = [];
   try {
-    rawProducts = (await client.fetch(PRODUCTS_QUERY)) ?? [];
+    // no-store: the Vercel Data Cache survives deploys and was serving product
+    // links from months ago, including Mytheresa URLs that now 404.
+    rawProducts = (await client.fetch(PRODUCTS_QUERY, {}, { cache: "no-store" })) ?? [];
   } catch (e) {
     console.error("Failed to fetch products:", e);
   }
