@@ -1,0 +1,16 @@
+{
+  "sweep": "2026-12-13-meta-desc-fix",
+  "changes": [
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "seo.metaDescription",
+      "find": "Dated sold-market data, prices, and a verdict.",
+      "replace": "Dated resale listings, prices, and a verdict.",
+      "substantive": false,
+      "reason": "Accuracy: asking prices from live listings, not sold prices (the earlier fix did not match the shorter description)",
+      "source": "https://www.fashionphile.com/search?q=cartier%20love%20bracelet",
+      "capturedAt": "2026-12-13"
+    }
+  ]
+}
