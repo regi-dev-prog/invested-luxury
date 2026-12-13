@@ -1,0 +1,258 @@
+{
+  "sweep": "2026-12-13-jewelry-hold-value",
+  "changes": [
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "seo.metaTitle",
+      "find": "12 Best Jewelry Brands That Actually Hold Value",
+      "replace": "Best Luxury Jewelry Brands, Ranked by Resale Value (2026)",
+      "substantive": false,
+      "reason": "Title aligned to 'luxury jewelry brands' (5,900/mo) and 'best jewelry brands' (5,500/mo), Ahrefs US",
+      "source": "https://app.ahrefs.com/keywords-explorer",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "seo.metaDescription",
+      "find": "The best luxury jewelry brands of 2026 are ranked by craftsmanship, investment value, and resale. From Cartier to Mejuri, with prices and honest verdicts.",
+      "replace": "12 jewelry brands ranked by resale value, from Van Cleef & Arpels (88 to 91% of retail) to Pomellato (52%). Dated sold-market data, prices, and a verdict for each.",
+      "substantive": false,
+      "reason": "Description leads with the measured resale range",
+      "source": "https://www.fashionphile.com/search?q=van%20cleef%20alhambra",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "excerpt",
+      "find": "The best luxury jewelry brands of 2026 are ranked by craftsmanship, investment value, and resale. From Cartier to Mejuri, with prices and honest verdicts.",
+      "replace": "12 jewelry brands ranked by resale value, from Van Cleef & Arpels (88 to 91% of retail) to Pomellato (52%). Dated sold-market data, prices, and a verdict for each.",
+      "substantive": false,
+      "reason": "Excerpt matches the new description",
+      "source": "https://www.fashionphile.com/search?q=van%20cleef%20alhambra",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "She checked the resale value last month because she was curious, not because she's selling, and it was sitting at around $6,800.",
+      "replace": "She checked the resale market last month, out of curiosity, not because she's selling: the same classic yellow gold Love bracelet was listed on Fashionphile for $6,250 to $6,750.",
+      "substantive": true,
+      "reason": "Live listings: 19 classic Love bracelets, median 79% of retail",
+      "source": "https://www.fashionphile.com/search?q=cartier%20love%20bracelet",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "The thing has scratches on it and it's still worth more than she paid.",
+      "replace": "The thing has scratches on it and it still resells for about what she paid. Not because it gained value, but because Cartier raised the retail price to $7,950.",
+      "substantive": true,
+      "reason": "Cartier US retail $7,950 (classic, yellow gold); resale is below today's retail",
+      "source": "https://www.cartier.com/en-us/search?q=love%20bracelet",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "Some luxury jewelry brands retain 85 to 100% of retail on resale.",
+      "replace": "The best luxury jewelry brands resell for 80 to 90% of today's retail price.",
+      "substantive": true,
+      "reason": "Measured medians: VCA 88 to 91%, Chanel 83%, Cartier 79%",
+      "source": "https://www.fashionphile.com/search?q=van%20cleef%20alhambra",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "Others drop to 20% the moment you walk out the door.",
+      "replace": "Others resell for half of retail or less.",
+      "substantive": true,
+      "reason": "Measured: Bulgari B.zero1 50%, Pomellato 52%",
+      "source": "https://www.fashionphile.com/search?q=pomellato",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "There are really only three brands where you can expect to get most or all of your money back on resale, and two of them are owned by the same company.",
+      "replace": "There are really only three brands where pre-owned prices stay above 75% of today's retail: Van Cleef & Arpels, Chanel and Cartier. Two of them are owned by the same company.",
+      "substantive": true,
+      "reason": "Measured medians, Fashionphile asking prices vs current retail",
+      "source": "https://www.fashionphile.com/search?q=chanel%20coco%20crush",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "The Love bracelet holds 85 to 96% of retail on the secondary market.",
+      "replace": "The classic Love bracelet resells for a median 79% of its current $7,950 retail price (19 Fashionphile listings, December 2026).",
+      "substantive": true,
+      "reason": "Live listings, median of asking price over current retail",
+      "source": "https://www.fashionphile.com/search?q=cartier%20love%20bracelet",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "The Juste un Clou bracelet appreciates, sitting at roughly 106% of retail according to TheRealReal's resale data.",
+      "replace": "The Juste un Clou does better: the small model lists at a median 92% of retail, the classic at about 80% (Fashionphile, December 2026).",
+      "substantive": true,
+      "reason": "Live listings: small n=5, classic n=3",
+      "source": "https://www.fashionphile.com/search?q=juste%20un%20clou%20bracelet",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "Coralie's bracelet gaining value while being worn daily for five years is not a fluke.",
+      "replace": "Coralie roughly breaking even after five years of daily wear is not a fluke: Cartier's annual price increases do the work.",
+      "substantive": true,
+      "reason": "Correction: resale is below today's retail; the gain is relative to the 2019 price",
+      "source": "https://www.fashionphile.com/search?q=cartier%20love%20bracelet",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "Juste un Clou bracelet from about $3,800.",
+      "replace": "Juste un Clou bracelet from $4,180 (small model).",
+      "substantive": true,
+      "reason": "Fashionphile est. retail for the small model; matches cartier.com on the checked items",
+      "source": "https://www.fashionphile.com/search?q=juste%20un%20clou%20bracelet",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "Love bracelet in 18k gold from about $7,400.",
+      "replace": "Love bracelet in 18k gold: $7,950 for the classic model, $5,300 for the small.",
+      "substantive": true,
+      "reason": "Cartier US retail",
+      "source": "https://www.cartier.com/en-us/search?q=love%20bracelet",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "has extraordinary resale retention.",
+      "replace": "has the strongest resale retention we measured: the 5-motif Vintage Alhambra bracelet lists at a median 91% of retail, the 10-motif necklace at 88% (Fashionphile, December 2026).",
+      "substantive": true,
+      "reason": "Live listings: bracelet n=7, necklace n=5 with retail",
+      "source": "https://www.fashionphile.com/search?q=van%20cleef%20alhambra",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "The Vintage Alhambra 10-motif necklace is $15,000 to $20,000.",
+      "replace": "The Vintage Alhambra 10-motif necklace is $10,200 in yellow gold and mother-of-pearl.",
+      "substantive": true,
+      "reason": "Van Cleef & Arpels US retail",
+      "source": "https://www.vancleefarpels.com/us/en/collections/jewelry/alhambra.html",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "Gold Tiffany pieces hold about 40 to 60% of retail",
+      "replace": "Gold Tiffany pieces resell for about 55 to 60% of retail (median 59% across 47 Fashionphile listings, December 2026)",
+      "substantive": true,
+      "reason": "Live listings, gold bracelets",
+      "source": "https://www.fashionphile.com/search?q=tiffany%20bracelet",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "Resale track record is still building but trending positively.",
+      "replace": "Resale is stronger than its reputation: the Move collection lists at a median 72% of retail (9 Fashionphile listings, December 2026).",
+      "substantive": true,
+      "reason": "Live listings",
+      "source": "https://www.fashionphile.com/search?q=messika",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "Resale holds around 55 to 70%, which puts it between the heritage houses and the accessible brands.",
+      "replace": "Resale sits around half of retail (a median 52% across 6 Fashionphile listings, December 2026), which puts it between the heritage houses and the accessible brands.",
+      "substantive": true,
+      "reason": "Live listings",
+      "source": "https://www.fashionphile.com/search?q=pomellato",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "Resale estimates based on secondary market data from TheRealReal, Fashionphile, Vestiaire Collective, 1stDibs, and auction records.",
+      "replace": "Resale figures for Cartier, Van Cleef & Arpels, Chanel, Bulgari, Tiffany, Messika and Pomellato are the median Fashionphile asking price as a share of current retail, from listings captured on December 13, 2026. Retail prices were checked against cartier.com and vancleefarpels.com. Asking prices are what a buyer pays; a seller receives less. The other rows are older estimates from TheRealReal, Vestiaire Collective, 1stDibs and auction records.",
+      "substantive": true,
+      "reason": "Methodology note for the dated data",
+      "source": "https://www.fashionphile.com/search?q=cartier%20love%20bracelet",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "and the Cartier alone is worth more than she paid.",
+      "replace": "and the Cartier alone would resell for about what she paid.",
+      "substantive": true,
+      "reason": "Correction, consistent with live listings",
+      "source": "https://www.fashionphile.com/search?q=cartier%20love%20bracelet",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "The Love bracelet holds 85 to 96% of retail and the Juste un Clou appreciates at roughly 106%.",
+      "replace": "The classic Love bracelet resells for a median 79% of current retail and the small Juste un Clou for 92% (Fashionphile, December 2026).",
+      "substantive": true,
+      "reason": "FAQ aligned with live data",
+      "source": "https://www.fashionphile.com/search?q=cartier%20love%20bracelet",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "Gold and platinum Tiffany pieces hold 40 to 60% of retail.",
+      "replace": "Gold Tiffany pieces resell for about 55 to 60% of retail.",
+      "substantive": true,
+      "reason": "FAQ aligned with live data",
+      "source": "https://www.fashionphile.com/search?q=tiffany%20bracelet",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "article_text",
+      "article": "best-jewelry-brands",
+      "field": "body",
+      "find": "Cartier, Van Cleef & Arpels, Harry Winston, Chanel Fine Jewelry, and Bulgari all hold strong secondary market value.",
+      "replace": "In our December 2026 data, Van Cleef & Arpels (88 to 91% of retail), Chanel Fine Jewelry (83%) and Cartier (79%) hold value best, followed by Bulgari's Serpenti and Messika (72% each).",
+      "substantive": true,
+      "reason": "FAQ answer rebuilt on measured medians; Harry Winston had too few listings",
+      "source": "https://www.fashionphile.com/search?q=van%20cleef%20alhambra",
+      "capturedAt": "2026-12-13"
+    }
+  ]
+}
