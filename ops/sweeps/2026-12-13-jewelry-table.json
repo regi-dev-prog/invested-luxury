@@ -1,0 +1,113 @@
+{
+  "sweep": "2026-12-13-jewelry-table",
+  "changes": [
+    {
+      "type": "table_cell",
+      "article": "best-jewelry-brands",
+      "row": "Cartier",
+      "column": "Resale Retention",
+      "find": "85 to 106%",
+      "replace": "79% (Love), 80 to 92% (Juste un Clou)",
+      "substantive": true,
+      "reason": "Fashionphile median asking price over current retail, captured 2026-12-13",
+      "source": "https://www.fashionphile.com/search?q=cartier%20love%20bracelet",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "table_cell",
+      "article": "best-jewelry-brands",
+      "row": "Van Cleef & Arpels",
+      "column": "Resale Retention",
+      "find": "80 to 100%+",
+      "replace": "83 to 91%",
+      "substantive": true,
+      "reason": "Fashionphile median asking price over current retail, captured 2026-12-13",
+      "source": "https://www.fashionphile.com/search?q=van%20cleef%20alhambra",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "table_cell",
+      "article": "best-jewelry-brands",
+      "row": "Harry Winston",
+      "column": "Resale Retention",
+      "find": "90%+",
+      "replace": "About 60% (few listings)",
+      "substantive": true,
+      "reason": "Fashionphile median asking price over current retail, captured 2026-12-13",
+      "source": "https://www.fashionphile.com/search?q=harry%20winston",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "table_cell",
+      "article": "best-jewelry-brands",
+      "row": "Tiffany & Co. (gold)",
+      "column": "Resale Retention",
+      "find": "40 to 60%",
+      "replace": "55 to 59%",
+      "substantive": true,
+      "reason": "Fashionphile median asking price over current retail, captured 2026-12-13",
+      "source": "https://www.fashionphile.com/search?q=tiffany%20bracelet",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "table_cell",
+      "article": "best-jewelry-brands",
+      "row": "Bulgari",
+      "column": "Resale Retention",
+      "find": "70 to 80%",
+      "replace": "72% (Serpenti), 50% (B.zero1)",
+      "substantive": true,
+      "reason": "Fashionphile median asking price over current retail, captured 2026-12-13",
+      "source": "https://www.fashionphile.com/search?q=bvlgari%20jewelry",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "table_cell",
+      "article": "best-jewelry-brands",
+      "row": "Chanel Fine Jewelry",
+      "column": "Resale Retention",
+      "find": "80 to 90%",
+      "replace": "83%",
+      "substantive": true,
+      "reason": "Fashionphile median asking price over current retail, captured 2026-12-13",
+      "source": "https://www.fashionphile.com/search?q=chanel%20coco%20crush",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "table_cell",
+      "article": "best-jewelry-brands",
+      "row": "Messika",
+      "column": "Resale Retention",
+      "find": "50 to 70%",
+      "replace": "72%",
+      "substantive": true,
+      "reason": "Fashionphile median asking price over current retail, captured 2026-12-13",
+      "source": "https://www.fashionphile.com/search?q=messika",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "table_cell",
+      "article": "best-jewelry-brands",
+      "row": "Messika",
+      "column": "Investment Grade?",
+      "find": "Developing",
+      "replace": "Moderate",
+      "substantive": true,
+      "reason": "Move collection median 72% of retail across 9 listings",
+      "source": "https://www.fashionphile.com/search?q=messika",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "type": "table_cell",
+      "article": "best-jewelry-brands",
+      "row": "Pomellato",
+      "column": "Resale Retention",
+      "find": "55 to 70%",
+      "replace": "52%",
+      "substantive": true,
+      "reason": "Fashionphile median asking price over current retail, captured 2026-12-13",
+      "source": "https://www.fashionphile.com/search?q=pomellato",
+      "capturedAt": "2026-12-13"
+    }
+  ]
+}
