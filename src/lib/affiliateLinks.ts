@@ -244,6 +244,27 @@ export function resolveLink(
   };
 }
 
+/**
+ * True when a link earns money for IL and must carry rel="sponsored".
+ * Plain links to merchant sites (network "direct") are not affiliate links.
+ * Villiers counts only with the publisher id, the same rule withSubIds() uses.
+ */
+export function isSponsoredHref(rawUrl: string | null | undefined): boolean {
+  if (!rawUrl || rawUrl.startsWith('/') || rawUrl.startsWith('#')) return false;
+  let url: URL;
+  try {
+    url = new URL(rawUrl);
+  } catch {
+    return false;
+  }
+  // Kept from the old body-link regex so nothing that was sponsored loses it.
+  if (/(^|\.)(shareasale\.com|skimresources\.com|shop\.infraredsauna\.com)$/i.test(url.hostname)) return true;
+  const r = resolveLink(url, null, 'investedluxury.com');
+  if (!r || r.event !== 'affiliate_link_click' || r.network === 'direct') return false;
+  if (r.network === 'villiers') return !!url.searchParams.get('id');
+  return true;
+}
+
 /** Merchant id for a raw URL string, or '' if it cannot be told. */
 export function retailerFromUrl(rawUrl: string | null | undefined): string {
   if (!rawUrl) return '';

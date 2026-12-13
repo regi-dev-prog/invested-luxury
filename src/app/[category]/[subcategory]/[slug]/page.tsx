@@ -12,7 +12,7 @@
 
 
 import { Metadata } from 'next'
-import { retailerLabelFromUrl, resolveLink } from '@/lib/affiliateLinks'
+import { isSponsoredHref, retailerLabelFromUrl, resolveLink } from '@/lib/affiliateLinks'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { client } from '@/sanity/lib/client'
 import { urlFor, ogImageUrl } from '@/sanity/lib/image'
@@ -409,9 +409,8 @@ const portableTextComponents = {
   },
   marks: {
     link: ({ children, value }: any) => {
-      const AFFILIATE_HOSTS = /awin1\.com|anrdoezrs\.net|kqzyfj\.com|tkqlhce\.com|jdoqocy\.com|dpbolvw\.net|pxf\.io|shareasale\.com|go\.skimresources|shop\.infraredsauna\.com/i
       const isInternal = value?.href?.startsWith('/')
-      const isAffiliate = !isInternal && AFFILIATE_HOSTS.test(value?.href || '')
+      const isAffiliate = !isInternal && isSponsoredHref(value?.href)
       const rel = isInternal
         ? undefined
         : isAffiliate

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  isSponsoredHref,
   normalizeRetailer,
   resolveLink,
   retailerFromUrl,
@@ -105,5 +106,30 @@ describe('SubIDs', () => {
   it('uses "home" for the homepage', () => {
     expect(slugFromPath('/')).toBe('home');
     expect(slugFromPath('/fashion/bags/ysl-tote')).toBe('ysl-tote');
+  });
+});
+
+describe('isSponsoredHref', () => {
+  it('marks Villiers links with the publisher id', () => {
+    expect(isSponsoredHref('https://www.villiers.ai/empty-legs?id=5TVVOU&aref=x')).toBe(true);
+    expect(isSponsoredHref('https://villiers.ai/?id=5TVVOU')).toBe(true);
+  });
+  it('leaves Villiers links without the id alone', () => {
+    expect(isSponsoredHref('https://www.villiers.ai/blog/some-post')).toBe(false);
+  });
+  it('marks CJ, Awin, Impact links', () => {
+    expect(isSponsoredHref('https://www.dpbolvw.net/click-101713247-15513564?url=https%3A%2F%2Fwww.mytheresa.com%2F')).toBe(true);
+    expect(isSponsoredHref('https://www.awin1.com/cread.php?awinmid=92667&awinaffid=2829242')).toBe(true);
+    expect(isSponsoredHref('https://allu-official.pxf.io/enz4KO?u=https%3A%2F%2Fallu-official.com')).toBe(true);
+  });
+  it('keeps the legacy hosts sponsored', () => {
+    expect(isSponsoredHref('https://shop.infraredsauna.com/products/x')).toBe(true);
+  });
+  it('does not mark plain merchant or editorial links', () => {
+    expect(isSponsoredHref('https://www.mytheresa.com/us/en/women')).toBe(false);
+    expect(isSponsoredHref('https://www.nordstrom.com/s/x')).toBe(false);
+    expect(isSponsoredHref('https://pubmed.ncbi.nlm.nih.gov/1')).toBe(false);
+    expect(isSponsoredHref('/fashion/bags')).toBe(false);
+    expect(isSponsoredHref(undefined)).toBe(false);
   });
 });
