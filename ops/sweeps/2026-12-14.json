@@ -1,0 +1,158 @@
+{
+  "sweep": "2026-12-14",
+  "changes": [
+    {
+      "type": "article_text",
+      "article": "best-entry-level-luxury-watches-investment",
+      "field": "body",
+      "find": "Cartier Santos de Cartier Medium ($7,650)",
+      "replace": "Cartier Santos de Cartier Medium ($8,400)",
+      "substantive": true,
+      "reason": "cartier.com US lists the Santos de Cartier Medium, automatic, steel, interchangeable bracelets at $8,400",
+      "source": "https://www.cartier.com/en-us/search?q=santos%20de%20cartier%20medium%20steel",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "type": "article_text",
+      "article": "best-entry-level-luxury-watches-investment",
+      "field": "body",
+      "find": "Omega Seamaster Aqua Terra 150M ($5,900)",
+      "replace": "Omega Seamaster Aqua Terra 150M ($7,400)",
+      "substantive": true,
+      "reason": "omegawatches.com US lists the Aqua Terra 150M 38 mm and 41 mm steel on steel at $7,400 (rubber strap versions from $6,800)",
+      "source": "https://www.omegawatches.com/en-us/search?q=aqua+terra+150m&n=products",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "type": "product_price",
+      "product": "product-cartier-santos-medium",
+      "price": 8400,
+      "reason": "Current US price, Santos de Cartier Medium steel",
+      "source": "https://www.cartier.com/en-us/search?q=santos%20de%20cartier%20medium%20steel",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "type": "product_price",
+      "product": "product-omega-seamaster-aqua-terra",
+      "price": 7400,
+      "reason": "Current US price, Aqua Terra 150M steel on steel",
+      "source": "https://www.omegawatches.com/en-us/search?q=aqua+terra+150m&n=products",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "type": "article_text",
+      "article": "womens-luxury-watch-brands",
+      "field": "body",
+      "find": "Verified 2026 US pricing, roughly:",
+      "replace": "US pricing on cartier.com, checked December 2026:",
+      "substantive": true,
+      "reason": "Cartier prices below re-verified on cartier.com US",
+      "source": "https://www.cartier.com/en-us/search?q=tank%20must",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "type": "article_text",
+      "article": "womens-luxury-watch-brands",
+      "field": "body",
+      "find": "small steel is the accessible entry, from about $3,150",
+      "replace": "small steel is the accessible entry, from $3,750",
+      "substantive": true,
+      "reason": "Tank Must small model, steel, leather strap (quartz and SolarBeat) is $3,750 on cartier.com US",
+      "source": "https://www.cartier.com/en-us/search?q=tank%20must",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "type": "article_text",
+      "article": "womens-luxury-watch-brands",
+      "field": "body",
+      "find": "The Tank Française in medium steel runs $3,750.",
+      "replace": "The Tank Française in medium steel runs $5,700, or $4,450 in the small model.",
+      "substantive": true,
+      "reason": "Tank Française medium quartz steel $5,700, small $4,450 on cartier.com US",
+      "source": "https://www.cartier.com/en-us/search?q=tank%20francaise%20steel",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "type": "article_text",
+      "article": "womens-luxury-watch-brands",
+      "field": "body",
+      "find": "The Tank Américaine in small steel is $4,000.",
+      "replace": "The Tank Américaine in small steel is $4,600.",
+      "substantive": true,
+      "reason": "Tank Américaine small model, quartz, steel, leather is $4,600 on cartier.com US",
+      "source": "https://www.cartier.com/en-us/search?q=tank%20americaine%20steel",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "type": "article_text",
+      "article": "womens-luxury-watch-brands",
+      "field": "body",
+      "find": "27mm medium steel, is $4,600.",
+      "replace": "27mm medium steel, is $6,250.",
+      "substantive": true,
+      "reason": "Panthère de Cartier medium model, quartz, steel is $6,250 on cartier.com US",
+      "source": "https://www.cartier.com/en-us/search?q=panthere%20de%20cartier%20watch%20steel",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "type": "article_text",
+      "article": "womens-luxury-watch-brands",
+      "field": "body",
+      "find": "The Ballon Bleu, 33mm steel, is $5,750.",
+      "replace": "The Ballon Bleu, 33mm steel, is $6,600 on a leather strap and $7,050 on the steel bracelet.",
+      "substantive": true,
+      "reason": "Ballon Bleu 33 mm steel: $6,600 leather, $7,050 automatic on steel, cartier.com US",
+      "source": "https://www.cartier.com/en-us/search?q=ballon%20bleu%2033%20steel",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "type": "article_text",
+      "article": "womens-luxury-watch-brands",
+      "field": "body",
+      "find": "steel Cartier Tank Must from about $3,150",
+      "replace": "steel Cartier Tank Must from $3,750",
+      "substantive": true,
+      "reason": "Tank Must small steel entry price is $3,750 on cartier.com US",
+      "source": "https://www.cartier.com/en-us/search?q=tank%20must",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "type": "article_text",
+      "article": "womens-luxury-watch-brands",
+      "field": "body",
+      "find": "Steel starts around $7,200 at retail",
+      "replace": "Steel starts at $7,800 at retail",
+      "substantive": true,
+      "reason": "Rolex Lady-Datejust 28 in Oystersteel (m279160-0013) is $7,800 on rolex.com US",
+      "source": "https://www.rolex.com/en-us/watches/lady-datejust/m279160-0013",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "type": "product_price",
+      "product": "product-cartier-tank-must",
+      "price": 3750,
+      "reason": "Tank Must small steel entry price",
+      "source": "https://www.cartier.com/en-us/search?q=tank%20must",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "type": "article_text",
+      "article": "cold-plunge-benefits-women",
+      "field": "body",
+      "find": ", $4,990-$5,490. This is what Rachel has.",
+      "replace": ", $8,490 at list price ($8,990 with the heater), marked down to $5,945 in a December 2026 sale. This is what Rachel has.",
+      "substantive": true,
+      "reason": "plunge.com US lists The Plunge Original at $8,490 cold only and $8,990 with heater; sale price $5,945 at capture",
+      "source": "https://plunge.com/products/plunge",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "type": "product_price",
+      "product": "product-plunge-original",
+      "price": 8490,
+      "reason": "Current list price, The Plunge Original cold only (sale $5,945 at capture)",
+      "source": "https://plunge.com/products/plunge",
+      "capturedAt": "2026-12-14"
+    }
+  ]
+}
