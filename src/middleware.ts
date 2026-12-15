@@ -156,7 +156,7 @@ async function lookupCanonicalPath(slug: string): Promise<CanonicalResult | null
     )
 
     const response = await fetch(
-      `https://${projectId}.api.sanity.io/v2023-05-03/data/query/${dataset}?query=${query}`,
+      `https://${projectId}.apicdn.sanity.io/v2023-05-03/data/query/${dataset}?query=${query}`,
       { next: { revalidate: 3600 } }
     )
 

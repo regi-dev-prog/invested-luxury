@@ -19,7 +19,7 @@ import {
 import { getArticlesBySubCategory } from '@/lib/queries'
 import CategoryPage from '@/components/CategoryPage'
 
-export const revalidate = 60;
+export const revalidate = 300;
 const siteUrl = 'https://investedluxury.com'
 
 interface Props {
