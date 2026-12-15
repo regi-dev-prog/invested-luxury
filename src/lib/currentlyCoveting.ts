@@ -3,7 +3,7 @@
 //
 // Rules (Sailo boat charters are excluded, see EXCLUDED_AWIN_MIDS):
 //  1. Rotates every week (Monday 00:00 UTC). No cron needed: the week is
-//     computed at render time and the homepage already revalidates every 60s.
+//     computed at render time and the homepage already revalidates every 5 minutes.
 //  2. Every product shown has a real tracked affiliate link (CJ or AWIN
 //     click domains). Plain retailer/brand URLs do not qualify, and the card
 //     always links to the tracked URL.

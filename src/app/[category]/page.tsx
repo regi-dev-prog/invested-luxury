@@ -21,7 +21,7 @@ import {
 import CategoryPage from '@/components/CategoryPage'
 import Link from 'next/link'
 
-export const revalidate = 60;
+export const revalidate = 300;
 const siteUrl = 'https://investedluxury.com'
 
 interface Props {

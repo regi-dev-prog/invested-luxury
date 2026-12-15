@@ -29,7 +29,7 @@ import {
 import { getSubCategory, getParentCategory } from '@/lib/categories'
 import SocialShare from '@/components/SocialShare'
 
-export const revalidate = 60;
+export const revalidate = 300;
 const siteUrl = 'https://investedluxury.com'
 
 // =============================================================================

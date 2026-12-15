@@ -127,14 +127,18 @@ export async function getFeaturedArticlesByParentCategory(parentSlug: string, li
 export async function getArticleCountsByParentCategory(parentSlug: string) {
   const subSlugs = getSubCategorySlugsForParent(parentSlug)
   
-  const counts: Record<string, number> = {}
-  
-  for (const slug of subSlugs) {
-    const query = `count(*[_type == "article" && status == "published" && "${slug}" in categories[]->slug.current])`
-    counts[slug] = await client.fetch(query)
+  if (subSlugs.length === 0) {
+    return {}
   }
-  
-  return counts
+
+  // One request for all counts, not one per sub-category
+  const projection = subSlugs
+    .map(slug => `"${slug}": count(*[_type == "article" && status == "published" && "${slug}" in categories[]->slug.current])`)
+    .join(',\n    ')
+
+  return await client.fetch<Record<string, number>>(`{
+    ${projection}
+  }`)
 }
 
 // =============================================================================

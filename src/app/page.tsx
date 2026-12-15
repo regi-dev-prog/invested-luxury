@@ -5,7 +5,7 @@ import { client } from '@/sanity/lib/client';
 import { urlFor } from '@/sanity/lib/image';
 import { getCurrentlyCoveting } from '@/lib/currentlyCoveting';
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 // ============================================================================
 // METADATA
@@ -35,57 +35,49 @@ export const metadata: Metadata = {
 // DATA FETCHING
 // ============================================================================
 
-async function getHeroArticle() {
-  const query = `*[_type == "article" && status == "published" && "homepage" in featuredIn] | order(coalesce(publishedAt, _createdAt) desc) [0] {
+const articleCardFields = `
     _id,
     title,
     "slug": slug.current,
     excerpt,
     mainImage,
     publishedAt,
-    "author": author->name,
     "category": categories[0]->{
       title,
       "slug": slug.current,
       parentCategory
-    }
-  }`;
-  return await client.fetch(query);
-}
+    }`;
 
-async function getLatestArticles(limit: number = 6) {
-  const query = `*[_type == "article" && status == "published"] | order(coalesce(publishedAt, _createdAt) desc) [0...${limit}] {
-    _id,
-    title,
-    "slug": slug.current,
-    excerpt,
-    mainImage,
-    publishedAt,
-    "category": categories[0]->{
-      title,
-      "slug": slug.current,
-      parentCategory
-    }
-  }`;
-  return await client.fetch(query);
-}
+const newestFirst = 'order(coalesce(publishedAt, _createdAt) desc)';
 
-// Fetch articles for a specific category independently — no global pool competition
-async function getCategoryArticles(parentCategory: string, subcategorySlug: string, limit: number = 4) {
-  const query = `*[_type == "article" && status == "published" && categories[0]->slug.current == "${subcategorySlug}" && categories[0]->parentCategory == "${parentCategory}"] | order(coalesce(publishedAt, _createdAt) desc) [0...${limit}] {
-    _id,
-    title,
-    "slug": slug.current,
-    excerpt,
-    mainImage,
-    publishedAt,
-    "category": categories[0]->{
-      title,
-      "slug": slug.current,
-      parentCategory
-    }
-  }`;
-  return await client.fetch(query);
+// Hero, latest and every category section in ONE request. Each section is
+// still its own sub-query, so sections don't compete for a shared pool.
+async function getHomeArticles(
+  latestLimit: number,
+  perCategory: number
+): Promise<{ hero: any; latest: any[]; categories: any[][] }> {
+  const categoryQueries = categoryDefinitions
+    .map(
+      (cat, i) =>
+        `"c${i}": *[_type == "article" && status == "published" && categories[0]->slug.current == "${cat.slug}" && categories[0]->parentCategory == "${cat.parent}"] | ${newestFirst} [0...${perCategory}] {${articleCardFields}
+  }`
+    )
+    .join(',\n  ');
+
+  const data = await client.fetch<Record<string, any>>(`{
+  "hero": *[_type == "article" && status == "published" && "homepage" in featuredIn] | ${newestFirst} [0] {${articleCardFields},
+    "author": author->name
+  },
+  "latest": *[_type == "article" && status == "published"] | ${newestFirst} [0...${latestLimit}] {${articleCardFields}
+  },
+  ${categoryQueries}
+}`);
+
+  return {
+    hero: data.hero,
+    latest: data.latest,
+    categories: categoryDefinitions.map((_, i) => data[`c${i}`]),
+  };
 }
 
 // ============================================================================
@@ -157,15 +149,12 @@ const exploreCategories = [
 // ============================================================================
 
 export default async function Home() {
-  // Fetch hero, latest, products, and ALL category sections in parallel
-  const [heroArticle, latestArticles, featuredProducts, ...categoryResults] = await Promise.all([
-    getHeroArticle(),
-    getLatestArticles(7), // hero + 6 latest (we'll filter hero out below)
+  // Two Sanity requests: all article sections, and the product strip
+  const [home, featuredProducts] = await Promise.all([
+    getHomeArticles(7, 4), // latest: hero + 6 (we'll filter hero out below)
     getCurrentlyCoveting(),
-    ...categoryDefinitions.map((cat) =>
-      getCategoryArticles(cat.parent, cat.slug, 4)
-    ),
   ]);
+  const { hero: heroArticle, latest: latestArticles, categories: categoryResults } = home;
 
   // Separate hero from latest
   const latestSixArticles = latestArticles

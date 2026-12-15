@@ -6,8 +6,10 @@ export const client = createClient({
   projectId,
   dataset,
   apiVersion,
-  // CDN disabled because revalidatePath in /api/revalidate doesn't clear
-  // Next.js Data Cache. With useCdn:false, fetched data is fresh on every
-  // ISR rebuild (every 60s per `export const revalidate = 60`).
-  useCdn: false,
+  // Keep this true. Every page read goes through this client; with
+  // useCdn:false they count against the 250k/month API quota, which ran out
+  // by Dec 15, 2026. The CDN quota is 1M. If a rebuild lands just before the
+  // CDN has the new version, the next rebuild (pages: revalidate = 300)
+  // picks it up.
+  useCdn: true,
 })
