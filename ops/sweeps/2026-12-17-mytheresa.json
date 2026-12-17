@@ -1,0 +1,159 @@
+{
+  "sweep": "2026-12-17-mytheresa",
+  "changes": [
+    {
+      "type": "article_text",
+      "article": "mytheresa-promo-code",
+      "field": "body",
+      "find": "Active Mytheresa Promo Codes (Updated March 2026)",
+      "replace": "Active Mytheresa Promo Codes (Checked December 2026)",
+      "substantive": true,
+      "reason": "Section re-checked on mytheresa.com US",
+      "source": "https://www.mytheresa.com/us/en/women",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "type": "article_text",
+      "article": "mytheresa-promo-code",
+      "field": "body",
+      "find": "Verified March 9, 2026. Codes expire and rotate. Check ",
+      "replace": "Checked on Mytheresa's US site on December 17, 2026. Codes expire and rotate, so look at the banner at the top of Mytheresa's own homepage first, then ",
+      "substantive": true,
+      "reason": "Old stamp said March 9, 2026",
+      "source": "https://www.mytheresa.com/us/en/women",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "type": "article_text",
+      "article": "mytheresa-promo-code",
+      "field": "body",
+      "find": " or CouponFollow before each monthly refresh.",
+      "replace": " or CouponFollow.",
+      "substantive": false,
+      "reason": "Trailing text follows the new stamp",
+      "source": "https://www.mytheresa.com/us/en/women",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "type": "article_text",
+      "article": "mytheresa-promo-code",
+      "field": "body",
+      "find": "As of right now, three codes are live. Here's what's actually working:",
+      "replace": "Forget the long lists on coupon sites. On that date, this is what the store itself was showing US shoppers:",
+      "substantive": true,
+      "reason": "\"Three codes are live\" is no longer true",
+      "source": "https://www.mytheresa.com/us/en/women",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "type": "article_text",
+      "article": "mytheresa-promo-code",
+      "field": "body",
+      "find": "MYT20: 20% off bags when you spend over $500. This is the best active code right now, and on a $600 bag that's $120 off. Enter at checkout in the \"Gift Card / Store Credit / Promo Code\" field.",
+      "replace": "FIRST10: 10% off selected items. This was the one code in the rotating banner at the top of the homepage on December 17, 2026. The banner does not say which items qualify, so test it at checkout before you count on it. On an eligible $600 bag, that would be $60 off.",
+      "substantive": true,
+      "reason": "MYT20 is not advertised on the site; FIRST10 is",
+      "source": "https://www.mytheresa.com/us/en/women",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "type": "article_text",
+      "article": "mytheresa-promo-code",
+      "field": "body",
+      "find": "MYT10: additional 10% off in the sale section. Lower ceiling but no bags-only restriction, so more flexible if you're browsing across categories.",
+      "replace": "SALE20: an extra 20% off sale items over $600. Mytheresa advertised December 14, 2026 as the last day for this code. Its Extra 20% Off page was still up on December 17, but the banner no longer showed the code. Worth one try at checkout, not worth planning a purchase around.",
+      "substantive": true,
+      "reason": "MYT10 is not advertised; SALE20 was shown Dec 14 as last day (weekly sweep 2026-12-14), page still live Dec 17",
+      "source": "https://www.mytheresa.com/us/en/women/sale/extra-discount",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "type": "article_text",
+      "article": "mytheresa-promo-code",
+      "field": "body",
+      "find": "First order: 10% off + free shipping for new customers via newsletter signup, no specific public code. The offer page shows the welcome benefit triggers when you continue through to the site after subscribing. No minimum listed for the shipping portion, though the 10% discount typically requires a qualifying spend.",
+      "replace": "First order: newsletter signup is the usual route to a welcome discount for new customers, and the code comes by email. We did not re-test that offer in December 2026, so read the terms in the email before you build a cart around it.",
+      "substantive": true,
+      "reason": "Old line stated an offer page benefit that was not re-verified",
+      "source": "https://www.mytheresa.com/us/en/women",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "type": "article_text",
+      "article": "mytheresa-promo-code",
+      "field": "body",
+      "find": "There's also a Ski Sale running right now at up to 50% off with no code required, applied automatically at checkout.",
+      "replace": "And the biggest reduction needs no code at all. Mytheresa's winter sale was advertised at up to 60% off on December 17, 2026, already taken off the listed price.",
+      "substantive": true,
+      "reason": "Ski Sale line was from March; current sale is up to 60% off",
+      "source": "https://www.mytheresa.com/us/en/women",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "type": "article_text",
+      "article": "mytheresa-promo-code",
+      "field": "body",
+      "find": "Free standard shipping at Mytheresa kicks in at $300 for US orders. Below that, the flat shipping fee is $25. Worth knowing if you're ordering a single item at $275 or so, because bundling past the $300 threshold is simpler than paying a quarter of a hundred dollars to ship a cashmere sweater.",
+      "replace": "Free standard shipping at Mytheresa kicks in above $400 for US orders. Below that, the flat shipping fee is $25. Worth knowing if you're ordering a single item at $375 or so, because bundling past the $400 threshold is simpler than paying a quarter of a hundred dollars to ship a cashmere sweater.",
+      "substantive": true,
+      "reason": "US free shipping threshold is $400 (was $300); $25 below it confirmed",
+      "source": "https://www.mytheresa.com/us/en/customer-care/shipping",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "type": "article_text",
+      "article": "mytheresa-promo-code",
+      "field": "body",
+      "find": "The January sale (sometimes with late December VIP access) starts at 30-40% off and deepens to 60-70% as inventory clears.",
+      "replace": "The winter sale came early this season: by mid-December 2026, the US homepage already said up to 60% off. In past years it has opened at 30-40% off around January and deepened to 60-70% as inventory cleared.",
+      "substantive": true,
+      "reason": "Sale already at up to 60% on Dec 14 and Dec 17",
+      "source": "https://www.mytheresa.com/us/en/women",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "type": "article_text",
+      "article": "mytheresa-promo-code",
+      "field": "body",
+      "find": "End-of-season: January through February for winter collections (60-70% off by late January)",
+      "replace": "End-of-season: winter collections, usually January through February, although this season the sale was already at up to 60% off by mid-December 2026",
+      "substantive": true,
+      "reason": "Same sale timing fix in the FAQ",
+      "source": "https://www.mytheresa.com/us/en/women",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "type": "article_text",
+      "article": "mytheresa-promo-code",
+      "field": "body",
+      "find": "Around 250 brands versus Farfetch's marketplace.",
+      "replace": "More than 200 brands versus Farfetch's marketplace.",
+      "substantive": false,
+      "reason": "Mytheresa homepage states more than 200 brands",
+      "source": "https://www.mytheresa.com/us/en/women",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "type": "article_text",
+      "article": "mytheresa-promo-code",
+      "field": "seo.metaDescription",
+      "find": "Every working Mytheresa promo code, coupon, and discount code for 2026. First order deals, private sale access, Rakuten cash back, and birthday discounts.",
+      "replace": "Mytheresa promo code check for December 2026: the code on the site now, plus the winter sale, first-order offer, private sale access and Rakuten cash back.",
+      "substantive": false,
+      "reason": "Meta description promised every working code",
+      "source": "https://www.mytheresa.com/us/en/women",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "type": "article_text",
+      "article": "best-entry-level-luxury-watches-investment",
+      "field": "seo.metaDescription",
+      "find": "Prices from $2,500 to $8,000.",
+      "replace": "Prices from $3,100 to $8,400.",
+      "substantive": false,
+      "reason": "Meta range did not match the article: lowest listed is $3,100, highest is the Santos at $8,400 (captured 2026-12-14)",
+      "source": "https://www.cartier.com/en-us/search?q=santos%20de%20cartier%20medium%20steel",
+      "capturedAt": "2026-12-14"
+    }
+  ]
+}
