@@ -21,6 +21,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import {
   QuickBuyCard,
+  SecondPickCard,
   StickyBuyBar,
   AuthorBox,
   TableOfContents,
@@ -65,6 +66,18 @@ const articleQuery = `*[_type == "article" && slug.current == $slug && status ==
     "images": images,
     "specifications": specifications,
     "affiliateLinks": affiliateLinks
+  },
+  "secondPick": secondPick{
+    label,
+    note,
+    "product": product->{
+      _id,
+      name,
+      price,
+      currency,
+      "brand": brand->{name, slug},
+      "affiliateLinks": affiliateLinks
+    }
   },
   "featuredProducts": featuredProducts[]->{
     _id,
@@ -493,6 +506,7 @@ export default async function ArticlePage({ params }: Props) {
     new Date(article.updatedAt) > new Date(article.publishedAt)
   const productData = transformProductData(article.primaryProduct)
   const showAffiliateButtons = !!article.primaryProduct
+  const secondPick = transformProductData(article.secondPick?.product)
   
   const ogImage = article.mainImage 
     ? urlFor(article.mainImage).width(1200).height(675).url()
@@ -802,6 +816,20 @@ export default async function ArticlePage({ params }: Props) {
               productImage={productData.image}
               specs={productData.specs}
               retailers={productData.retailers}
+            />
+          )}
+
+          {/* Second pick: optional, set per article in Studio */}
+          {secondPick?.primaryLink && (
+            <SecondPickCard
+              label={article.secondPick.label || undefined}
+              productName={secondPick.name}
+              price={secondPick.price}
+              note={article.secondPick.note || undefined}
+              retailerName={
+                retailerLabelFromUrl(secondPick.primaryLink) || secondPick.brand || 'the brand'
+              }
+              url={secondPick.primaryLink}
             />
           )}
 

@@ -334,6 +334,23 @@ export default defineType({
       description: 'Main product for reviews (for schema markup)',
     }),
     defineField({
+      name: 'secondPick',
+      title: 'Second Pick',
+      type: 'object',
+      group: 'products',
+      description: 'Optional second product card, shown under Quick Buy',
+      fields: [
+        {name: 'product', title: 'Product', type: 'reference', to: [{type: 'product'}]},
+        {
+          name: 'label',
+          title: 'Label',
+          type: 'string',
+          description: 'Small caps line above the name, e.g. "Also in our $250 to $400 range"',
+        },
+        {name: 'note', title: 'Note', type: 'string', description: 'One honest sentence about the pick'},
+      ],
+    }),
+    defineField({
       name: 'productRating',
       title: 'Product Rating',
       type: 'number',
