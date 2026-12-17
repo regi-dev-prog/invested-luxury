@@ -49,6 +49,7 @@ const MERCHANTS_BY_DOMAIN: Record<string, Merchant> = {
   'performancelab.com': { id: 'performancelab', label: 'Performance Lab' },
   'allu-official.com': { id: 'allu', label: 'ALLU' },
   'villiers.ai': { id: 'villiers', label: 'Villiers' },
+  'naadam.co': { id: 'naadam', label: 'NAADAM' },
 };
 
 /** Domains that are themselves the affiliate link (no redirect host). */
@@ -64,6 +65,7 @@ const DIRECT_AFFILIATE_DOMAINS: Record<string, string> = {
 const AWIN_MERCHANTS: Record<string, string> = {
   '101701': 'clearlight',
   '92667': 'sailo',
+  '131852': 'naadam',
 };
 
 /** CJ redirect domains. */

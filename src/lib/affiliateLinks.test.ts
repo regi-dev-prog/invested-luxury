@@ -78,6 +78,15 @@ describe('SubIDs', () => {
     expect(out.searchParams.get('clickref2')).toBe('inline-body');
   });
 
+  it('Awin: NAADAM links resolve to the merchant and keep a hand-set clickref2', () => {
+    const u = 'https://www.awin1.com/cread.php?awinmid=131852&awinaffid=2829242&clickref2=body-luxe&ued=https%3A%2F%2Fnaadam.co%2Fcollections%2Fwomens-luxe-cashmere';
+    expect(r(u)).toMatchObject({ network: 'awin', retailer: 'naadam', destination_domain: 'naadam.co' });
+    expect(retailerLabelFromUrl(u)).toBe('NAADAM');
+    const out = new URL(withSubIds(u, 'best-cashmere-investment-guide', 'second-pick')!);
+    expect(out.searchParams.get('clickref')).toBe('il-best-cashmere-investment-guide');
+    expect(out.searchParams.get('clickref2')).toBe('body-luxe');
+  });
+
   it('Impact: sets subId1 and keeps a hand-set subId2', () => {
     const out = new URL(
       withSubIds('https://allu-official.pxf.io/enz4KO?u=x&subId1=chanel-bags-guide&subId2=body-p3', 'chanel-bags-guide', 'inline-body')!,
