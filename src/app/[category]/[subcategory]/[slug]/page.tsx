@@ -12,7 +12,7 @@
 
 
 import { Metadata } from 'next'
-import { isSponsoredHref, retailerLabelFromUrl, resolveLink } from '@/lib/affiliateLinks'
+import { relForExternalHref, retailerLabelFromUrl, resolveLink } from '@/lib/affiliateLinks'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { client } from '@/sanity/lib/client'
 import { urlFor, ogImageUrl } from '@/sanity/lib/image'
@@ -423,12 +423,7 @@ const portableTextComponents = {
   marks: {
     link: ({ children, value }: any) => {
       const isInternal = value?.href?.startsWith('/')
-      const isAffiliate = !isInternal && isSponsoredHref(value?.href)
-      const rel = isInternal
-        ? undefined
-        : isAffiliate
-          ? 'sponsored noopener noreferrer'
-          : 'noopener noreferrer'
+      const rel = isInternal ? undefined : relForExternalHref(value?.href)
       const target = value?.href?.startsWith('/') ? undefined : '_blank'
       return (
         <a 
