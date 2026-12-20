@@ -22,7 +22,15 @@ const BOARD_MAP: Record<string, string> = {
 
 const DEFAULT_BOARD = '1085297278892986966';
 
+// Auto-pinning to Pinterest on article publish is turned off (Dec 2026).
+// To turn it back on, set PINTEREST_AUTOPOST_ENABLED=true in Vercel.
+const AUTOPOST_ENABLED = process.env.PINTEREST_AUTOPOST_ENABLED === 'true';
+
 export async function POST(request: NextRequest) {
+  if (!AUTOPOST_ENABLED) {
+    return NextResponse.json({ ok: true, skipped: 'autopost disabled' });
+  }
+
   const body = await request.json();
   const article = body;
 
