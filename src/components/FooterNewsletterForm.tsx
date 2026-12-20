@@ -3,7 +3,7 @@ import { useState, useCallback } from 'react';
 import Turnstile from './Turnstile';
 import { trackNewsletterSignup } from '@/lib/analytics';
 
-export default function FooterNewsletterForm() {
+export default function FooterNewsletterForm({ source = 'footer' }: { source?: string }) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
@@ -26,7 +26,7 @@ export default function FooterNewsletterForm() {
       if (response.ok) {
         setStatus('success');
         setEmail('');
-        trackNewsletterSignup('footer');
+        trackNewsletterSignup(source);
       } else {
         setStatus('error');
       }
