@@ -267,6 +267,17 @@ export function isSponsoredHref(rawUrl: string | null | undefined): boolean {
   return true;
 }
 
+/**
+ * rel attribute for an external link written in article prose.
+ * Villiers affiliate links drop noreferrer: its dashboard is the only place
+ * visits can be checked, and with noreferrer every visit shows as "Direct".
+ * With the browser default policy only the site origin is sent, not the path.
+ */
+export function relForExternalHref(rawUrl: string | null | undefined): string {
+  if (!isSponsoredHref(rawUrl)) return 'noopener noreferrer';
+  return hostOf(rawUrl) === 'villiers.ai' ? 'sponsored noopener' : 'sponsored noopener noreferrer';
+}
+
 /** Merchant id for a raw URL string, or '' if it cannot be told. */
 export function retailerFromUrl(rawUrl: string | null | undefined): string {
   if (!rawUrl) return '';

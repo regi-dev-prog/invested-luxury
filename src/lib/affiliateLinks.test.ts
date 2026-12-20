@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   isSponsoredHref,
   normalizeRetailer,
+  relForExternalHref,
   resolveLink,
   retailerFromUrl,
   retailerLabelFromUrl,
@@ -140,5 +141,22 @@ describe('isSponsoredHref', () => {
     expect(isSponsoredHref('https://pubmed.ncbi.nlm.nih.gov/1')).toBe(false);
     expect(isSponsoredHref('/fashion/bags')).toBe(false);
     expect(isSponsoredHref(undefined)).toBe(false);
+  });
+});
+
+describe('relForExternalHref', () => {
+  it('lets Villiers affiliate links send a referrer', () => {
+    expect(relForExternalHref('https://www.villiers.ai/?id=5TVVOU&aref=il-ukhire-table-nice')).toBe('sponsored noopener');
+    expect(relForExternalHref('https://villiers.ai/empty-legs?id=5TVVOU')).toBe('sponsored noopener');
+  });
+  it('keeps noreferrer on other affiliate links', () => {
+    expect(
+      relForExternalHref('https://www.dpbolvw.net/click-101713247-15513564?url=https%3A%2F%2Fwww.mytheresa.com%2F'),
+    ).toBe('sponsored noopener noreferrer');
+  });
+  it('does not mark plain links as sponsored', () => {
+    expect(relForExternalHref('https://www.villiers.ai/blog/some-post')).toBe('noopener noreferrer');
+    expect(relForExternalHref('https://www.cartier.com/en-us/')).toBe('noopener noreferrer');
+    expect(relForExternalHref(undefined)).toBe('noopener noreferrer');
   });
 });
