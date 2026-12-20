@@ -100,6 +100,21 @@ export function trackNewsletterSignup(location: string) {
   });
 }
 
+// ── Instagram Follow Click ───────────────────────────────────
+export function trackInstagramFollow({
+  source,
+  articleSlug,
+}: {
+  source: string;
+  articleSlug?: string;
+}) {
+  sendEvent('instagram_follow_click', {
+    click_source: source,
+    article_slug: articleSlug || '',
+    page_url: typeof window !== 'undefined' ? window.location.pathname : '',
+  });
+}
+
 // ── Social Share ─────────────────────────────────────────────
 export function trackSocialShare({
   platform,

@@ -29,6 +29,7 @@ import {
 } from '@/components/article'
 import { getSubCategory, getParentCategory } from '@/lib/categories'
 import SocialShare from '@/components/SocialShare'
+import InstagramFollowCard from '@/components/InstagramFollowCard'
 
 export const revalidate = 300;
 const siteUrl = 'https://investedluxury.com'
@@ -833,12 +834,33 @@ export default async function ArticlePage({ params }: Props) {
             <TableOfContents content={article.body} />
           )}
 
-          {/* Article Body */}
+          {/* Article Body, with Instagram follow card after the first table */}
           <div className="prose prose-lg max-w-none" id="full-review">
-            <PortableText 
-              value={article.body} 
-              components={portableTextComponents}
-            />
+            {(() => {
+              const blocks = Array.isArray(article.body) ? article.body : []
+              const tableIndex = blocks.findIndex((block: any) => block?._type === 'table')
+              if (tableIndex === -1) {
+                return (
+                  <>
+                    <PortableText value={article.body} components={portableTextComponents} />
+                    <InstagramFollowCard articleSlug={params.slug} />
+                  </>
+                )
+              }
+              return (
+                <>
+                  <PortableText
+                    value={blocks.slice(0, tableIndex + 1)}
+                    components={portableTextComponents}
+                  />
+                  <InstagramFollowCard articleSlug={params.slug} />
+                  <PortableText
+                    value={blocks.slice(tableIndex + 1)}
+                    components={portableTextComponents}
+                  />
+                </>
+              )
+            })()}
           </div>
 
           {/* Product Specs Box */}
