@@ -1,0 +1,174 @@
+{
+  "sweep": "2026-12-21",
+  "changes": [
+    {
+      "type": "article_text",
+      "article": "khaite-brand-guide",
+      "field": "body",
+      "find": "The Khaite Benny belt, $440 to $690",
+      "replace": "The Khaite Benny belt, $490 to $890",
+      "substantive": true,
+      "reason": "khaite.com US lists the Benny belt at $490 (some leathers $560), Benny with studs $640, Benny with whipstitch $890",
+      "source": "https://khaite.com/search?q=benny",
+      "capturedAt": "2026-12-21"
+    },
+    {
+      "type": "article_text",
+      "article": "khaite-brand-guide",
+      "field": "body",
+      "find": "The Benny at $440 is competitive on price",
+      "replace": "The Benny at $490 is competitive on price",
+      "substantive": true,
+      "reason": "khaite.com US lists the Benny belt at $490",
+      "source": "https://khaite.com/search?q=benny",
+      "capturedAt": "2026-12-21"
+    },
+    {
+      "type": "article_text",
+      "article": "khaite-brand-guide",
+      "field": "body",
+      "find": "At $440 for an Italian calfskin belt",
+      "replace": "At $490 for an Italian calfskin belt",
+      "substantive": true,
+      "reason": "khaite.com US lists the Benny belt at $490",
+      "source": "https://khaite.com/search?q=benny",
+      "capturedAt": "2026-12-21"
+    },
+    {
+      "type": "article_text",
+      "article": "khaite-brand-guide",
+      "field": "body",
+      "find": "Benny leather belt in black, $440",
+      "replace": "Benny leather belt in black, $490",
+      "substantive": true,
+      "reason": "khaite.com US lists the Benny belt at $490",
+      "source": "https://khaite.com/search?q=benny",
+      "capturedAt": "2026-12-21"
+    },
+    {
+      "type": "article_text",
+      "article": "khaite-brand-guide",
+      "field": "body",
+      "find": "Arizona at $990 is the entry pick",
+      "replace": "Arizona at $1,280 is the entry pick",
+      "substantive": true,
+      "reason": "khaite.com US lists the Arizona Ankle Boot at $1,280 (Arizona Stretch Ankle Boot from $1,380)",
+      "source": "https://khaite.com/search?q=arizona",
+      "capturedAt": "2026-12-21"
+    },
+    {
+      "type": "article_text",
+      "article": "khaite-brand-guide",
+      "field": "body",
+      "find": "Arizona leather ankle boot, $990",
+      "replace": "Arizona leather ankle boot, $1,280",
+      "substantive": true,
+      "reason": "khaite.com US lists the Arizona Ankle Boot at $1,280",
+      "source": "https://khaite.com/search?q=arizona",
+      "capturedAt": "2026-12-21"
+    },
+    {
+      "type": "article_text",
+      "article": "khaite-brand-guide",
+      "field": "body",
+      "find": "The Lotus at $2,480 small (or $2,800 medium)",
+      "replace": "The Lotus at $2,480 small (or $2,900 medium)",
+      "substantive": true,
+      "reason": "khaite.com US lists the Small Lotus Tote from $2,480 and the Medium Lotus Tote from $2,900",
+      "source": "https://khaite.com/search?q=lotus",
+      "capturedAt": "2026-12-21"
+    },
+    {
+      "type": "product_price",
+      "product": "product-khaite-danielle-jeans",
+      "price": 620,
+      "reason": "khaite.com US lists the Danielle Jean at $620 (one Danielle Stretch wash at $740); the article quotes $620",
+      "source": "https://khaite.com/search?q=danielle",
+      "capturedAt": "2026-12-21"
+    },
+    {
+      "type": "article_text",
+      "article": "demellier-brand-guide",
+      "field": "body",
+      "find": "At $695, you get a structured tote",
+      "replace": "At $730, you get a structured tote",
+      "substantive": true,
+      "reason": "DeMellier US store (USD) lists The New York at $730",
+      "source": "https://demellierlondon.com/search?q=new+york",
+      "capturedAt": "2026-12-21"
+    },
+    {
+      "type": "article_text",
+      "article": "demellier-brand-guide",
+      "field": "body",
+      "find": "At $695, if you carry it three times a week for three years, that's $1.48 per wear. Five times a week for three years drops it to $0.89.",
+      "replace": "At $730, if you carry it three times a week for three years, that's $1.56 per wear. Five times a week for three years drops it to $0.94.",
+      "substantive": true,
+      "reason": "New York tote now $730 on the DeMellier US store; cost per wear recalculated ($730/468 wears, $730/780 wears)",
+      "source": "https://demellierlondon.com/search?q=new+york",
+      "capturedAt": "2026-12-21"
+    },
+    {
+      "type": "article_text",
+      "article": "demellier-brand-guide",
+      "field": "body",
+      "find": "The Midi New York ($595)",
+      "replace": "The Midi New York ($625)",
+      "substantive": true,
+      "reason": "DeMellier US store (USD) lists The Midi New York at $625",
+      "source": "https://demellierlondon.com/search?q=midi+new+york",
+      "capturedAt": "2026-12-21"
+    },
+    {
+      "type": "article_text",
+      "article": "demellier-brand-guide",
+      "field": "body",
+      "find": "to $695 for the New York tote",
+      "replace": "to $730 for the New York tote",
+      "substantive": true,
+      "reason": "DeMellier US store (USD) lists The New York at $730",
+      "source": "https://demellierlondon.com/search?q=new+york",
+      "capturedAt": "2026-12-21"
+    },
+    {
+      "type": "product_price",
+      "product": "product-demellier-new-york-tote",
+      "price": 730,
+      "reason": "Current US price of The New York tote (product record said 535)",
+      "source": "https://demellierlondon.com/search?q=new+york",
+      "capturedAt": "2026-12-21"
+    },
+    {
+      "type": "product_price",
+      "product": "product-cartier-love-bracelet-classic-yg",
+      "price": 7950,
+      "reason": "Re-verified, unchanged: LOVE bracelet classic model, yellow gold $7,950 on cartier.com US",
+      "source": "https://www.cartier.com/en-us/search?q=love%20bracelet%20classic",
+      "capturedAt": "2026-12-21"
+    },
+    {
+      "type": "product_price",
+      "product": "product-cartier-love-bracelet-small-yg",
+      "price": 5300,
+      "reason": "Re-verified, unchanged: LOVE bracelet small model, yellow gold $5,300 on cartier.com US",
+      "source": "https://www.cartier.com/en-us/search?q=love%20bracelet%20small",
+      "capturedAt": "2026-12-21"
+    },
+    {
+      "type": "product_price",
+      "product": "product-ysl-uptown-pouch",
+      "price": 800,
+      "reason": "Re-verified, unchanged: Uptown pouch $800 on ysl.com US (crocodile-embossed version, waitlist)",
+      "source": "https://www.ysl.com/en-us/search?q=uptown%20pouch",
+      "capturedAt": "2026-12-21"
+    },
+    {
+      "type": "product_price",
+      "product": "product-the-row-canal-loafer",
+      "price": 990,
+      "reason": "Re-verified, unchanged: Canal Loafer $990 on therow.com",
+      "source": "https://www.therow.com/search?q=canal",
+      "capturedAt": "2026-12-21"
+    }
+  ]
+}
