@@ -220,6 +220,20 @@ async function handle(request: NextRequest): Promise<NextResponse> {
     || request.headers.get('x-real-ip')
     || 'unknown'
 
+  // Diagnostic only (Dec 2026): GA4 shows bursts of facebook.com referrals from
+  // data-center cities that are not readers. Log how those requests identify
+  // themselves so an exact analytics exclusion can be written later. This line
+  // changes no behavior: nothing is blocked, redirected or served differently.
+  {
+    let refHost = ''
+    try { refHost = new URL(request.headers.get('referer') || '').hostname } catch { /* no referer */ }
+    if (/(^|\.)facebook\.com$/i.test(refHost)) {
+      const city = request.headers.get('x-vercel-ip-city') || ''
+      const country = request.headers.get('x-vercel-ip-country') || ''
+      console.log(`[FB-REFERRAL] ${ip} | ${country}/${city} | ${refHost} | ${pathname} | ${ua?.slice(0, 200)}`)
+    }
+  }
+
   // Allow known good bots — but still apply URL redirects
   const isAllowedBot = ua && ALLOWED_BOTS.some(pattern => pattern.test(ua))
 
