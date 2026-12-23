@@ -1,0 +1,157 @@
+{
+  "sweep": "2026-12-23-sun-home",
+  "changes": [
+    {
+      "type": "table_cell",
+      "article": "best-home-sauna-2026",
+      "row": "Best overall",
+      "column": "One-Line Verdict",
+      "find": "Lowest 10-year cost of ownership in its class, lifetime warranty on cabinet and heaters",
+      "replace": "Lifetime warranty on cabinet and heaters, $5.03 a session over ten years",
+      "substantive": true,
+      "reason": "The page's own ten-year table puts the Equinox 2 at $7,550 and the Sanctuary 2 at $7,850, so the Sanctuary 2 is not the lowest-cost premium cabin",
+      "source": "https://investedluxury.com/wellness/longevity/best-home-sauna-2026",
+      "capturedAt": "2026-12-23"
+    },
+    {
+      "type": "table_cell",
+      "article": "best-home-sauna-2026",
+      "row": "Best documented specs",
+      "column": "One-Line Verdict",
+      "find": "Named-lab EMF and VOC testing published, runs on a 120V circuit",
+      "replace": "Named-lab EMF and VOC testing published, runs on a 120V circuit, lowest 10-year total in the premium two-person class",
+      "substantive": true,
+      "reason": "The page's own ten-year table puts the Equinox 2 at $7,550 and the Sanctuary 2 at $7,850, so the Sanctuary 2 is not the lowest-cost premium cabin",
+      "source": "https://investedluxury.com/wellness/longevity/best-home-sauna-2026",
+      "capturedAt": "2026-12-23"
+    },
+    {
+      "type": "article_text",
+      "article": "best-home-sauna-2026",
+      "field": "body",
+      "find": "So why is it not the overall winner. The warranty, again.",
+      "replace": "On the ten-year table further down it also comes out $300 under the Sanctuary 2, $7,550 against $7,850. So why is it not the overall winner. The warranty, again.",
+      "substantive": true,
+      "reason": "The page's own ten-year table puts the Equinox 2 at $7,550 and the Sanctuary 2 at $7,850, so the Sanctuary 2 is not the lowest-cost premium cabin",
+      "source": "https://investedluxury.com/wellness/longevity/best-home-sauna-2026",
+      "capturedAt": "2026-12-23"
+    },
+    {
+      "type": "article_text",
+      "article": "best-home-sauna-2026",
+      "field": "body",
+      "find": "seven years is a problem you can see coming.",
+      "replace": "seven years is a problem you can see coming. That table assumes no repairs past warranty, and one out-of-warranty heater in year eight or nine eats the $300 and then some.",
+      "substantive": true,
+      "reason": "States why the cheaper ten-year total does not change the overall pick: the table's no-repairs assumption, and Sun Home's seven-year heater and cabinet warranty on the Equinox",
+      "source": "https://sunhomesaunas.com/pages/warranty-information",
+      "capturedAt": "2026-12-22"
+    },
+    {
+      "type": "article_text",
+      "article": "best-home-sauna-2026",
+      "field": "body",
+      "find": "It has the lowest 10-year cost of ownership in the premium two-person class, a lifetime cabinet and heater warranty, and the lowest published EMF readings.",
+      "replace": "It runs about $5 a session over ten years, with a lifetime cabinet and heater warranty and the lowest published EMF readings. The Sun Home Equinox 2 is $300 cheaper over the same ten years, $7,550 against $7,850, but its heater and cabinet warranty stops at seven.",
+      "substantive": true,
+      "reason": "The page's own ten-year table puts the Equinox 2 at $7,550 and the Sanctuary 2 at $7,850, so the Sanctuary 2 is not the lowest-cost premium cabin",
+      "source": "https://investedluxury.com/wellness/longevity/best-home-sauna-2026",
+      "capturedAt": "2026-12-23"
+    },
+    {
+      "type": "article_text",
+      "article": "best-home-sauna-2026",
+      "field": "body",
+      "find": "a limited lifetime residential warranty, and a 240V/20A circuit",
+      "replace": "a limited lifetime residential warranty that Sun Home's own terms cap at seven years on cabinetry and heaters, and a 240V/20A circuit",
+      "substantive": true,
+      "reason": "Sun Home's warranty page says the limited lifetime coverage on Luminar cabinetry and heaters runs for up to seven years",
+      "source": "https://sunhomesaunas.com/pages/warranty-information",
+      "capturedAt": "2026-12-22"
+    },
+    {
+      "type": "article_text",
+      "article": "best-home-sauna-2026",
+      "field": "body",
+      "find": "earns a commission if you buy a Sun Home sauna through the links on this page.",
+      "replace": "earns a commission if you buy a Sun Home sauna through the links on this page. In December 2026 Sun Home pointed out that our own ten-year table put the Equinox 2 below the Sanctuary 2. We corrected the lines that said otherwise and left the ranking where it was.",
+      "substantive": false,
+      "reason": "Transparency note: the correction followed a message from the brand. Delete this change if you prefer not to mention it",
+      "source": "https://investedluxury.com/wellness/longevity/best-home-sauna-2026",
+      "capturedAt": "2026-12-23"
+    },
+    {
+      "type": "link_add",
+      "article": "best-home-sauna-2026",
+      "find": "That is the Equinox 2, $6,099 to $6,799",
+      "anchor": "Equinox 2",
+      "href": "https://sunhome.pxf.io/PzxNQN?u=https%3A%2F%2Fsunhomesaunas.com%2Fproducts%2Fsun-home-equinox-2-person-full-spectrum-infrared-sauna",
+      "reason": "Sun Home (Impact) link on the sentence that carries the Equinox 2 price",
+      "source": "https://sunhomesaunas.com/products/sun-home-equinox-2-person-full-spectrum-infrared-sauna",
+      "capturedAt": "2026-12-22"
+    },
+    {
+      "type": "link_add",
+      "article": "best-home-sauna-2026",
+      "find": "The Sun Home Equinox 2 is $300 cheaper over the same ten years",
+      "anchor": "Sun Home Equinox 2",
+      "href": "https://sunhome.pxf.io/PzxNQN?u=https%3A%2F%2Fsunhomesaunas.com%2Fproducts%2Fsun-home-equinox-2-person-full-spectrum-infrared-sauna",
+      "reason": "Sun Home (Impact) link on the new FAQ sentence",
+      "source": "https://sunhomesaunas.com/products/sun-home-equinox-2-person-full-spectrum-infrared-sauna",
+      "capturedAt": "2026-12-22"
+    },
+    {
+      "type": "block_insert",
+      "article": "infrared-sauna-cost",
+      "after": "where the buy-in is $40,000 and the break-even logic gets genuinely weird.",
+      "substantive": true,
+      "reason": "Adds a two-person cabin break-even (Sun Home Equinox 2) to the studio-vs-home math. Price from the product page, wattage and circuit from the spec sheet",
+      "source": "https://cdn.shopify.com/s/files/1/0570/7418/8481/files/SUN_HOME-EQUINOX_2-SPEC_SHEET-2026-12-18.pdf?v=1797614968",
+      "capturedAt": "2026-12-22",
+      "blocks": [
+        {
+          "style": "h2",
+          "text": "Infrared sauna cost for two people, the cabin version"
+        },
+        {
+          "style": "normal",
+          "text": "Everything above is one person and one dome. Add a second person and the studio side moves first, because a studio charges per body. A couple at Perspire pays $78 a visit, not $39."
+        },
+        {
+          "style": "normal",
+          "text": "Seventy-eight dollars."
+        },
+        {
+          "style": "normal",
+          "text": [
+            "The cabin I ran this on is the ",
+            {
+              "text": "Sun Home Equinox 2",
+              "href": "https://sunhome.pxf.io/PzxNQN?u=https%3A%2F%2Fsunhomesaunas.com%2Fproducts%2Fsun-home-equinox-2-person-full-spectrum-infrared-sauna"
+            },
+            ", a two-person full-spectrum infrared sauna. Its product page showed $6,799 when I checked on December 22, 2026, and Sun Home quoted us $6,099 that same week, so I ran both. At $6,799 the break-even against $78 studio visits is 88 shared sessions. At $6,099 it's 79. Three sessions a week together puts that somewhere between six and seven months, slower than the dome's 14 weeks and still well inside a year."
+          ]
+        },
+        {
+          "style": "normal",
+          "text": "Running cost barely moves the Equinox 2 number. The spec sheet rates it at 1,880 watts, so a 75-minute run with the warm-up included, at full power the whole time, is 2.35 kilowatt-hours. About 38 cents at $0.16 per kWh. That's a ceiling, since the heaters cycle once the cabin is warm, and it covers two people. Call it 19 cents each."
+        },
+        {
+          "style": "normal",
+          "text": [
+            "What the 88 leaves out is sales tax and the outlet. The Equinox 2 spec sheet asks for a dedicated 120V, 20-amp circuit, and if your wall doesn't have one, an electrician does that part. The warranty is seven years on heaters and cabinet too, which matters more on a $6,799 purchase than on a $1,599 dome. The ",
+            {
+              "text": "full home sauna ranking",
+              "href": "/wellness/longevity/best-home-sauna-2026"
+            },
+            " runs the ten-year version, where the Equinox 2 lands at $4.84 a session."
+          ]
+        },
+        {
+          "style": "normal",
+          "text": "Disclosure: InvestedLuxury is a Sun Home affiliate and earns a commission if you buy through the link above. Sun Home sent us the electrical ratings, and I checked them against its published spec sheet."
+        }
+      ]
+    }
+  ]
+}
