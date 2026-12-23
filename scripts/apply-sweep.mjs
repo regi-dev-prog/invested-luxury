@@ -15,6 +15,13 @@
  *   table_cell     replace one cell of a table block in an article's body. The row is
  *                  matched by its first cell, the column by its header (first row),
  *                  and `find` must equal the cell's current text.
+ *   link_add       turn a piece of existing body text into a link. `find` is a
+ *                  sentence fragment that occurs exactly once in one unformatted
+ *                  span; `anchor` is the part of it that becomes the link.
+ *   block_insert   insert new paragraphs/headings after the block that contains
+ *                  `after` (which must match exactly one block). Each new block is
+ *                  {style, text}, where text is a string or an array of strings
+ *                  and {text, href} link parts.
  *
  * An article that receives a change marked substantive gets updatedAt set to
  * the apply time, which also feeds the sitemap lastmod.
@@ -48,7 +55,7 @@ const key = () => Math.random().toString(36).slice(2, 14)
 
 export function validateChange(c) {
   const errs = []
-  if (!['article_text', 'product_price', 'table_cell'].includes(c.type)) errs.push(`unknown type "${c.type}"`)
+  if (!['article_text', 'product_price', 'table_cell', 'link_add', 'block_insert'].includes(c.type)) errs.push(`unknown type "${c.type}"`)
   if (!c.source || !/^https?:\/\//.test(c.source)) errs.push('source must be a URL')
   if (!c.capturedAt || !/^\d{4}-\d{2}-\d{2}$/.test(c.capturedAt)) errs.push('capturedAt must be YYYY-MM-DD')
   if (!c.reason) errs.push('reason is required')
@@ -68,12 +75,41 @@ export function validateChange(c) {
     if (c.find === c.replace) errs.push('find and replace are identical')
     if (/—/.test(c.replace || '')) errs.push('replace contains an em dash')
   }
+  if (c.type === 'link_add') {
+    if (!c.article) errs.push('article (slug) is required')
+    if (!c.find || typeof c.find !== 'string') errs.push('find is required')
+    if (!c.anchor || typeof c.anchor !== 'string') errs.push('anchor is required')
+    else if (typeof c.find === 'string' && countIn(c.find, c.anchor) !== 1) errs.push('anchor must occur exactly once inside find')
+    if (!validHref(c.href)) errs.push('href must be an https URL or a site path starting with /')
+  }
+  if (c.type === 'block_insert') {
+    if (!c.article) errs.push('article (slug) is required')
+    if (!c.after || typeof c.after !== 'string') errs.push('after (text of the block to insert after) is required')
+    if (!Array.isArray(c.blocks) || !c.blocks.length) errs.push('blocks must be a non-empty array')
+    for (const [n, b] of (Array.isArray(c.blocks) ? c.blocks : []).entries()) {
+      if (!BLOCK_STYLES.includes(b?.style)) errs.push(`blocks[${n}].style must be one of ${BLOCK_STYLES.join(', ')}`)
+      const parts = blockParts(b)
+      if (!parts.length || !parts.map((p) => p.text).join('').trim()) errs.push(`blocks[${n}].text is empty`)
+      for (const p of parts) {
+        if (typeof p.text !== 'string') errs.push(`blocks[${n}] has a part without text`)
+        if (/—/.test(p.text || '')) errs.push(`blocks[${n}] contains an em dash`)
+        if (p.href !== undefined && !validHref(p.href)) errs.push(`blocks[${n}] has an invalid href`)
+      }
+    }
+  }
   if (c.type === 'product_price') {
     if (!c.product) errs.push('product (_id) is required')
     if (typeof c.price !== 'number' || !(c.price > 0)) errs.push('price must be a positive number')
   }
   return errs
 }
+
+const BLOCK_STYLES = ['normal', 'h2', 'h3']
+const validHref = (h) => typeof h === 'string' && (/^https:\/\/[^\s]+$/.test(h) || /^\/[^\s]*$/.test(h))
+const blockParts = (b) =>
+  (Array.isArray(b?.text) ? b.text : [b?.text]).map((p) => (typeof p === 'string' ? {text: p} : p || {}))
+const blockText = (block) =>
+  block?._type === 'block' ? (block.children || []).map((ch) => (typeof ch.text === 'string' ? ch.text : '')).join('') : ''
 
 // "Already applied" is only trusted when the replacement text is distinctive
 // enough that finding it is not a coincidence (a short string like "x" or
@@ -165,6 +201,74 @@ export function replaceTableCell(doc, {row, column, find, replace}) {
   if (current !== find) return {doc, status: 'missing', detail: `cell is "${current}", expected "${find}"`}
   r.cells[col] = replace
   return {doc: next, status: 'ok'}
+}
+
+/**
+ * Turn `anchor` (a part of `find`) into a link to `href`. `find` must sit in one
+ * span that has no formatting, and occur exactly once in the body.
+ */
+export function addLink(doc, {find, anchor, href}) {
+  const next = structuredClone(doc)
+  const hits = []
+  let alreadyLinked = false
+  for (const block of next.body || []) {
+    if (block?._type !== 'block') continue
+    const linkKeys = new Set((block.markDefs || []).filter((m) => m._type === 'link' && m.href === href).map((m) => m._key))
+    if (blockText(block).includes(find)) {
+      for (const ch of block.children || []) {
+        if (ch.text === anchor && (ch.marks || []).some((m) => linkKeys.has(m))) alreadyLinked = true
+      }
+    }
+    for (const [idx, ch] of (block.children || []).entries()) {
+      if (ch?._type === 'span' && typeof ch.text === 'string' && ch.text.includes(find)) hits.push({block, idx, ch})
+    }
+  }
+  if (alreadyLinked) return {doc, status: 'already', detail: 'anchor already links to this href'}
+  if (!hits.length) {
+    const crosses = (next.body || []).some((b) => blockText(b).includes(find))
+    return crosses
+      ? {doc, status: 'split', detail: 'text crosses formatting (bold/link); edit by hand'}
+      : {doc, status: 'missing', detail: 'text not found'}
+  }
+  if (hits.length > 1 || countIn(hits[0].ch.text, find) > 1) return {doc, status: 'ambiguous', detail: 'found more than once; make "find" longer'}
+  const {block, idx, ch} = hits[0]
+  if ((ch.marks || []).length) return {doc, status: 'split', detail: 'text already has formatting; edit by hand'}
+  const start = ch.text.indexOf(find) + find.indexOf(anchor)
+  const before = ch.text.slice(0, start)
+  const after = ch.text.slice(start + anchor.length)
+  const markKey = `lnk${key()}`
+  const pieces = []
+  if (before) pieces.push({...ch, text: before})
+  pieces.push({_key: key(), _type: 'span', marks: [markKey], text: anchor})
+  if (after) pieces.push({_key: key(), _type: 'span', marks: [], text: after})
+  block.children.splice(idx, 1, ...pieces)
+  block.markDefs = [...(block.markDefs || []), {_key: markKey, _type: 'link', href}]
+  return {doc: next, status: 'ok'}
+}
+
+/**
+ * Insert new text blocks after the one block whose text contains `after`.
+ */
+export function insertBlocks(doc, {after, blocks}) {
+  const next = structuredClone(doc)
+  const body = next.body || []
+  const firstText = blockParts(blocks[0]).map((p) => p.text).join('')
+  if (body.some((b) => blockText(b) === firstText)) return {doc, status: 'already', detail: 'first new block already present'}
+  const at = body.map((b, i) => (blockText(b).includes(after) ? i : -1)).filter((i) => i !== -1)
+  if (!at.length) return {doc, status: 'missing', detail: 'anchor block not found'}
+  if (at.length > 1) return {doc, status: 'ambiguous', detail: `"after" matches ${at.length} blocks; make it longer`}
+  const built = blocks.map((b) => {
+    const markDefs = []
+    const children = blockParts(b).map((p) => {
+      if (!p.href) return {_key: key(), _type: 'span', marks: [], text: p.text}
+      const markKey = `lnk${key()}`
+      markDefs.push({_key: markKey, _type: 'link', href: p.href})
+      return {_key: key(), _type: 'span', marks: [markKey], text: p.text}
+    })
+    return {_key: key(), _type: 'block', style: b.style, markDefs, children}
+  })
+  body.splice(at[0] + 1, 0, ...built)
+  return {doc: next, status: 'ok', detail: `${built.length} block(s) inserted`}
 }
 
 export function applyPrice(doc, {price, capturedAt, source}) {
@@ -261,7 +365,11 @@ for (const file of files) {
           ? replaceInDoc(doc, c.field || 'body', c.find, c.replace)
           : c.type === 'table_cell'
             ? replaceTableCell(doc, c)
-            : applyPrice(doc, c)
+            : c.type === 'link_add'
+              ? addLink(doc, c)
+              : c.type === 'block_insert'
+                ? insertBlocks(doc, c)
+                : applyPrice(doc, c)
       results.push({file, i, c, status: r.status, detail: r.detail || ''})
       if (r.status === 'ok') {
         doc = r.doc
@@ -309,7 +417,11 @@ for (const r of results) {
       ? `"${String(r.c.find).slice(0, 60)}" to "${String(r.c.replace).slice(0, 60)}"${r.c.substantive ? ' (substantive)' : ''}`
       : r.c.type === 'table_cell'
         ? `table ${r.c.row} / ${r.c.column}: "${r.c.find}" to "${r.c.replace}"${r.c.substantive ? ' (substantive)' : ''}`
-        : `price ${r.c.price}`
+        : r.c.type === 'link_add'
+          ? `link "${r.c.anchor}" to ${String(r.c.href).slice(0, 70)}`
+          : r.c.type === 'block_insert'
+            ? `insert ${r.c.blocks.length} block(s) after "${String(r.c.after).slice(0, 50)}"${r.c.substantive ? ' (substantive)' : ''}`
+            : `price ${r.c.price}`
   lines.push(`| ${r.i + 1} | ${tgt} | ${what.replace(/\|/g, '/')} | ${icon[r.status]} | ${(r.detail || '').replace(/\|/g, '/')} |`)
 }
 const bad = results.filter((r) => ['missing', 'ambiguous', 'split', 'invalid', 'write-failed'].includes(r.status))
