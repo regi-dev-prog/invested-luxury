@@ -41,6 +41,7 @@ Merging the PR is the approval. To drop a single change, delete it from the file
 - `article_text`: `find` must occur **exactly once** in the field (default `body`; any top-level string such as `excerpt`, or `seo.metaDescription`). If it occurs more than once, make `find` longer. If it crosses bold or link formatting, the change is reported as SPLIT and must be done by hand.
 - `substantive: true` sets the article's `updatedAt` to the apply time (feeds dateModified and the sitemap). Use it only for a changed price, verdict or finding, never for typos or links.
 - `table_cell`: replaces one cell of a `table` block in the article body. `row` is the row's first cell, `column` is the header text, `find` must equal the cell's current text. Example: `{"type": "table_cell", "article": "best-jewelry-brands", "row": "Cartier", "column": "Resale Retention", "find": "85 to 106%", "replace": "79%", ...}`.
+- `product_link`: replaces one entry of a product's `affiliateLinks`, matched by its current `findUrl`. Sets `url` and, if given, `label`, `retailer`, `retailerName`, `isResale`. The entry keeps its `_key`.
 - `product_price`: sets `price` and `priceLastVerified`, and appends to `priceHistory`.
 - Every change needs `source` (URL), `capturedAt` (YYYY-MM-DD) and `reason`. No em dashes in `replace`.
 - Re-running is safe: changes already present are reported as ALREADY and skipped.
