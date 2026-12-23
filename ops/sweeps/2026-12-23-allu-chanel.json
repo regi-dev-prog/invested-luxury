@@ -1,0 +1,66 @@
+{
+  "sweep": "2026-12-23-allu-chanel",
+  "changes": [
+    {
+      "type": "product_link",
+      "product": "product-chanel-classic-flap-medium",
+      "findUrl": "https://www.fashionphile.com/",
+      "url": "https://allu-official.pxf.io/enz4KO?u=https%3A%2F%2Fallu-official.com%2Fglobal%2Fen%2Fmarket%2Fb-8%2Fc-58%2F&subId1=chanel-bags-guide&subId2=product-chanel-classic-flap-medium",
+      "label": "ALLU (Pre-owned)",
+      "retailer": "other",
+      "retailerName": "ALLU (Pre-owned)",
+      "isResale": true,
+      "reason": "Fashionphile declined the Impact application (Dec 2026); ALLU is an active Impact program (3%). Fashionphile link was a non-earning homepage link.",
+      "source": "https://allu-official.com/global/en/market/b-8/c-58/",
+      "capturedAt": "2026-12-23"
+    },
+    {
+      "type": "product_link",
+      "product": "product-chanel-mini-rect",
+      "findUrl": "https://www.fashionphile.com/",
+      "url": "https://allu-official.pxf.io/enz4KO?u=https%3A%2F%2Fallu-official.com%2Fglobal%2Fen%2Fmarket%2Fb-8%2Fc-58%2F&subId1=chanel-bags-guide&subId2=product-chanel-mini-rect",
+      "label": "ALLU (Pre-owned)",
+      "retailer": "other",
+      "retailerName": "ALLU (Pre-owned)",
+      "isResale": true,
+      "reason": "Fashionphile declined the Impact application (Dec 2026); ALLU is an active Impact program (3%). Fashionphile link was a non-earning homepage link.",
+      "source": "https://allu-official.com/global/en/market/b-8/c-58/",
+      "capturedAt": "2026-12-23"
+    },
+    {
+      "type": "product_link",
+      "product": "product-chanel-255-reissue",
+      "findUrl": "https://www.fashionphile.com/",
+      "url": "https://allu-official.pxf.io/enz4KO?u=https%3A%2F%2Fallu-official.com%2Fglobal%2Fen%2Fmarket%2Fb-8%2Fc-58%2F&subId1=chanel-bags-guide&subId2=product-chanel-255-reissue",
+      "label": "ALLU (Pre-owned)",
+      "retailer": "other",
+      "retailerName": "ALLU (Pre-owned)",
+      "isResale": true,
+      "reason": "Fashionphile declined the Impact application (Dec 2026); ALLU is an active Impact program (3%). Fashionphile link was a non-earning homepage link.",
+      "source": "https://allu-official.com/global/en/market/b-8/c-58/",
+      "capturedAt": "2026-12-23"
+    },
+    {
+      "type": "product_link",
+      "product": "product-chanel-boy-medium",
+      "findUrl": "https://www.fashionphile.com/",
+      "url": "https://allu-official.pxf.io/enz4KO?u=https%3A%2F%2Fallu-official.com%2Fglobal%2Fen%2Fmarket%2Fb-8%2Fc-58%2F&subId1=chanel-bags-guide&subId2=product-chanel-boy-medium",
+      "label": "ALLU (Pre-owned)",
+      "retailer": "other",
+      "retailerName": "ALLU (Pre-owned)",
+      "isResale": true,
+      "reason": "Fashionphile declined the Impact application (Dec 2026); ALLU is an active Impact program (3%). Fashionphile link was a non-earning homepage link.",
+      "source": "https://allu-official.com/global/en/market/b-8/c-58/",
+      "capturedAt": "2026-12-23"
+    },
+    {
+      "type": "product_link",
+      "product": "product-cartier-love-bracelet-classic-yg",
+      "findUrl": "https://allu-official.pxf.io/enz4KO?u=https%3A%2F%2Fallu-official.com%2Fglobal%2Fen%2Fmarket%2Fb-342%2Fc-43%2F",
+      "url": "https://allu-official.pxf.io/enz4KO?u=https%3A%2F%2Fallu-official.com%2Fglobal%2Fen%2Fmarket%2Fb-342%2Fc-43%2F&subId1=cartier-love-bracelet-guide&subId2=product-cartier-love-bracelet-classic-yg",
+      "reason": "Add SubIDs so Impact reports show which page earned",
+      "source": "https://allu-official.com/global/en/market/b-342/c-43/",
+      "capturedAt": "2026-12-23"
+    }
+  ]
+}
