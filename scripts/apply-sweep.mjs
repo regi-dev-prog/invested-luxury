@@ -22,6 +22,9 @@
  *                  `after` (which must match exactly one block). Each new block is
  *                  {style, text}, where text is a string or an array of strings
  *                  and {text, href} link parts.
+ *   product_link   replace one entry of a product's affiliateLinks. The entry is the
+ *                  one whose url equals `findUrl`; it gets `url` and, if given,
+ *                  `label`, `retailer`, `retailerName`, `isResale`.
  *
  * An article that receives a change marked substantive gets updatedAt set to
  * the apply time, which also feeds the sitemap lastmod.
@@ -55,7 +58,7 @@ const key = () => Math.random().toString(36).slice(2, 14)
 
 export function validateChange(c) {
   const errs = []
-  if (!['article_text', 'product_price', 'table_cell', 'link_add', 'block_insert'].includes(c.type)) errs.push(`unknown type "${c.type}"`)
+  if (!['article_text', 'product_price', 'table_cell', 'link_add', 'block_insert', 'product_link'].includes(c.type)) errs.push(`unknown type "${c.type}"`)
   if (!c.source || !/^https?:\/\//.test(c.source)) errs.push('source must be a URL')
   if (!c.capturedAt || !/^\d{4}-\d{2}-\d{2}$/.test(c.capturedAt)) errs.push('capturedAt must be YYYY-MM-DD')
   if (!c.reason) errs.push('reason is required')
@@ -96,6 +99,13 @@ export function validateChange(c) {
         if (p.href !== undefined && !validHref(p.href)) errs.push(`blocks[${n}] has an invalid href`)
       }
     }
+  }
+  if (c.type === 'product_link') {
+    if (!c.product) errs.push('product (_id) is required')
+    if (!c.findUrl || typeof c.findUrl !== 'string') errs.push('findUrl (current link url) is required')
+    if (!c.url || !/^https:\/\//.test(c.url)) errs.push('url must be an https URL')
+    if (c.findUrl === c.url) errs.push('findUrl and url are identical')
+    for (const f of ['label', 'retailerName']) if (/—/.test(c[f] || '')) errs.push(`${f} contains an em dash`)
   }
   if (c.type === 'product_price') {
     if (!c.product) errs.push('product (_id) is required')
@@ -271,6 +281,29 @@ export function insertBlocks(doc, {after, blocks}) {
   return {doc: next, status: 'ok', detail: `${built.length} block(s) inserted`}
 }
 
+/**
+ * Replace one affiliateLinks entry of a product, matched by its current url.
+ * Returns {doc, status, detail} with the same statuses as replaceInDoc.
+ */
+export function replaceProductLink(doc, {findUrl, url, label, retailer, retailerName, isResale}) {
+  const next = structuredClone(doc)
+  const links = Array.isArray(next.affiliateLinks) ? next.affiliateLinks : []
+  const hits = links.filter((l) => l?.url === findUrl)
+  if (!hits.length) {
+    return links.some((l) => l?.url === url)
+      ? {doc, status: 'already', detail: 'new url already present'}
+      : {doc, status: 'missing', detail: 'no affiliate link with that url'}
+  }
+  if (hits.length > 1) return {doc, status: 'ambiguous', detail: `found ${hits.length} links with that url`}
+  const link = hits[0]
+  link.url = url
+  if (label !== undefined) link.label = label
+  if (retailer !== undefined) link.retailer = retailer
+  if (retailerName !== undefined) link.retailerName = retailerName
+  if (isResale !== undefined) link.isResale = isResale
+  return {doc: next, status: 'ok'}
+}
+
 export function applyPrice(doc, {price, capturedAt, source}) {
   const next = structuredClone(doc)
   if (next.price === price && next.priceLastVerified === capturedAt) {
@@ -337,7 +370,7 @@ for (const file of files) {
       results.push({file, i, c, status: 'invalid', detail: errs.join('; ')})
       continue
     }
-    const target = c.type === 'product_price' ? `product:${c.product}` : `article:${c.article}`
+    const target = c.product ? `product:${c.product}` : `article:${c.article}`
     if (!groups.has(target)) groups.set(target, [])
     groups.get(target).push({i, c})
   }
@@ -369,7 +402,9 @@ for (const file of files) {
               ? addLink(doc, c)
               : c.type === 'block_insert'
                 ? insertBlocks(doc, c)
-                : applyPrice(doc, c)
+                : c.type === 'product_link'
+                  ? replaceProductLink(doc, c)
+                  : applyPrice(doc, c)
       results.push({file, i, c, status: r.status, detail: r.detail || ''})
       if (r.status === 'ok') {
         doc = r.doc
@@ -421,7 +456,9 @@ for (const r of results) {
           ? `link "${r.c.anchor}" to ${String(r.c.href).slice(0, 70)}`
           : r.c.type === 'block_insert'
             ? `insert ${r.c.blocks.length} block(s) after "${String(r.c.after).slice(0, 50)}"${r.c.substantive ? ' (substantive)' : ''}`
-            : `price ${r.c.price}`
+            : r.c.type === 'product_link'
+              ? `link ${String(r.c.findUrl).slice(0, 50)} to ${String(r.c.url).slice(0, 70)}`
+              : `price ${r.c.price}`
   lines.push(`| ${r.i + 1} | ${tgt} | ${what.replace(/\|/g, '/')} | ${icon[r.status]} | ${(r.detail || '').replace(/\|/g, '/')} |`)
 }
 const bad = results.filter((r) => ['missing', 'ambiguous', 'split', 'invalid', 'write-failed'].includes(r.status))
