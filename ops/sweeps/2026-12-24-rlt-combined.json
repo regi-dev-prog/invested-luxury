@@ -1,0 +1,37 @@
+{
+  "sweep": "2026-12-24-rlt-combined",
+  "changes": [
+    {
+      "type": "article_text",
+      "article": "red-light-therapy-cost",
+      "field": "body",
+      "find": "That's the one setup where you'd get red light and infrared heat in a single cabin, and the sauna mount is also the cheapest way to buy a CORE.",
+      "replace": "That adds red light to a Clearlight cabin you already own, and the sauna mount is also the cheapest way to buy a CORE. It isn't the only way to get both in one cabin, though. The Sunlighten mPulse Believe 2 at $7,500 to $9,500 and the Sun Home Eclipse 2 at $9,999 both ship with red light built in.",
+      "substantive": true,
+      "reason": "The 'one setup' claim was wrong: the Eclipse 2 product page lists built-in red light towers as standard ($9,999 sale, $10,599 regular), and IL's own home sauna ranking lists the mPulse Believe 2 with integrated red light",
+      "source": "https://sunhomesaunas.com/products/sun-home-eclipse-2-person-red-light-infrared-sauna",
+      "capturedAt": "2026-12-23"
+    },
+    {
+      "type": "link_add",
+      "article": "red-light-therapy-cost",
+      "find": "the Sun Home Eclipse 2 at $9,999 both ship",
+      "anchor": "Sun Home Eclipse 2",
+      "href": "https://sunhome.pxf.io/PzxNQN?u=https%3A%2F%2Fsunhomesaunas.com%2Fproducts%2Fsun-home-eclipse-2-person-red-light-infrared-sauna",
+      "reason": "Sun Home (Impact) link on the new Eclipse 2 mention",
+      "source": "https://sunhomesaunas.com/products/sun-home-eclipse-2-person-red-light-infrared-sauna",
+      "capturedAt": "2026-12-23"
+    },
+    {
+      "type": "article_text",
+      "article": "red-light-therapy-cost",
+      "field": "body",
+      "find": "if you buy a Clearlight tower through links on this page",
+      "replace": "if you buy a Clearlight tower or a Sun Home sauna through links on this page",
+      "substantive": false,
+      "reason": "The page now carries a Sun Home affiliate link, so the disclosure has to name it",
+      "source": "https://investedluxury.com/wellness/longevity/red-light-therapy-cost",
+      "capturedAt": "2026-12-24"
+    }
+  ]
+}
