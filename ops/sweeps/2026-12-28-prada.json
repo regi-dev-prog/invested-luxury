@@ -5,8 +5,8 @@
       "type": "article_text",
       "article": "prada-bags-guide",
       "field": "body",
-      "find": "Pre-owned Gallerias on TheRealReal go for $800 to $1,500 in good condition. On Collector Square it's closer to $1,200 to $1,500. Against a $3,500 to $4,200 retail price, that's well under half,",
-      "replace": "On Fashionphile on December 28, 2026, black Small Gallerias were listed at $1,125 to $1,995 (asking prices, median $1,250). Against the Small's $4,900 retail price, that's about a quarter,",
+      "find": "Against a $3,500 to $4,200 retail price, that's well under half,",
+      "replace": "Against the Small's $4,900 retail today, with black Small Gallerias listed at $1,125 to $1,995 on Fashionphile on December 28, 2026 (asking prices, median $1,250), that's about a quarter,",
       "substantive": true,
       "reason": "Fashionphile asking prices vs current prada.com US retail",
       "source": "https://www.fashionphile.com/shop?search=prada%20galleria%20saffiano",
@@ -273,30 +273,6 @@
       "substantive": true,
       "reason": "prada.com US retail recapture",
       "source": "https://www.prada.com/us/en.html (site search: Galleria, Cleo, Re-Edition 2005)",
-      "capturedAt": "2026-12-28"
-    },
-    {
-      "type": "table_cell",
-      "article": "prada-bags-guide",
-      "row": "Re-Edition 2005",
-      "column": "Price",
-      "find": "About $1,490",
-      "replace": "About $2,350",
-      "substantive": true,
-      "reason": "prada.com US retail recapture",
-      "source": "https://www.prada.com/us/en.html (site search: Galleria, Cleo, Re-Edition 2005)",
-      "capturedAt": "2026-12-28"
-    },
-    {
-      "type": "table_cell",
-      "article": "prada-bags-guide",
-      "row": "Re-Edition 2005",
-      "column": "Price",
-      "find": "About $2,050",
-      "replace": "About $2,950",
-      "substantive": true,
-      "reason": "prada.com US: Re-Edition 2005 Saffiano leather bag $2,950",
-      "source": "https://www.prada.com/us/en.html (site search: Re-Edition 2005)",
       "capturedAt": "2026-12-28"
     },
     {
