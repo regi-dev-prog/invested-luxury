@@ -204,8 +204,11 @@ export function replaceTableCell(doc, {row, column, find, replace}) {
     }
   }
   if (!hits.length) return {doc, status: 'missing', detail: `no table row "${row}" with column "${column}"`}
-  if (hits.length > 1) return {doc, status: 'ambiguous', detail: `found ${hits.length} matching rows`}
-  const {r, col} = hits[0]
+  // Several rows can share a first cell (e.g. one product in two materials).
+  // Then the current value (find) or the new value (replace, for re-runs) picks the row.
+  const narrowed = hits.length > 1 ? hits.filter(({r, col}) => r.cells[col] === find || r.cells[col] === replace) : hits
+  if (narrowed.length !== 1) return {doc, status: 'ambiguous', detail: `found ${hits.length} matching rows`}
+  const {r, col} = narrowed[0]
   const current = r.cells[col]
   if (current === replace) return {doc, status: 'already', detail: 'cell already has the new value'}
   if (current !== find) return {doc, status: 'missing', detail: `cell is "${current}", expected "${find}"`}

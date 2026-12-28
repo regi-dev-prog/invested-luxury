@@ -36,6 +36,34 @@ describe('replaceTableCell', () => {
   })
 })
 
+describe('replaceTableCell with duplicate first cells', () => {
+  const dup = {
+    body: [
+      {
+        _type: 'table',
+        rows: [
+          {_type: 'tableRow', cells: ['Style', 'Material', 'Price']},
+          {_type: 'tableRow', cells: ['Re-Edition 2005', 'Re-Nylon', 'About $1,490']},
+          {_type: 'tableRow', cells: ['Re-Edition 2005', 'Saffiano leather', 'About $2,050']},
+        ],
+      },
+    ],
+  }
+  it('uses find to pick the row', () => {
+    const r = replaceTableCell(dup, {row: 'Re-Edition 2005', column: 'Price', find: 'About $2,050', replace: 'About $2,950'})
+    expect(r.status).toBe('ok')
+    expect(r.doc.body[0].rows[2].cells[2]).toBe('About $2,950')
+    expect(r.doc.body[0].rows[1].cells[2]).toBe('About $1,490')
+  })
+  it('reports already on a re-run', () => {
+    const once = replaceTableCell(dup, {row: 'Re-Edition 2005', column: 'Price', find: 'About $1,490', replace: 'About $2,350'}).doc
+    expect(replaceTableCell(once, {row: 'Re-Edition 2005', column: 'Price', find: 'About $1,490', replace: 'About $2,350'}).status).toBe('already')
+  })
+  it('stays ambiguous when find matches neither row', () => {
+    expect(replaceTableCell(dup, {row: 'Re-Edition 2005', column: 'Price', find: 'About $9', replace: 'x'}).status).toBe('ambiguous')
+  })
+})
+
 describe('validateChange table_cell', () => {
   it('accepts a complete change', () => {
     expect(validateChange({type: 'table_cell', article: 'a', row: 'Cartier', column: 'Resale Retention', find: 'x', replace: 'y', source: 'https://x.com', capturedAt: '2026-12-13', reason: 'r'})).toEqual([])
