@@ -1,0 +1,29 @@
+{
+  "sweep": "2026-12-28-prada-table",
+  "changes": [
+    {
+      "type": "table_cell",
+      "article": "prada-bags-guide",
+      "row": "Re-Edition 2005",
+      "column": "Price",
+      "find": "About $1,490",
+      "replace": "About $2,350",
+      "substantive": true,
+      "reason": "prada.com US lists the Re-Edition 2005 Re-Nylon bag (1BH204) at $2,350",
+      "source": "https://www.prada.com/us/en/p/prada-re-edition-2005-re-nylon-bag/1BH204_R064_F0002_V_V9L",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "type": "table_cell",
+      "article": "prada-bags-guide",
+      "row": "Re-Edition 2005",
+      "column": "Price",
+      "find": "About $2,050",
+      "replace": "About $2,950",
+      "substantive": true,
+      "reason": "prada.com US lists the Re-Edition 2005 Saffiano leather bag at $2,950",
+      "source": "https://www.prada.com/us/en.html (site search: Re-Edition 2005)",
+      "capturedAt": "2026-12-28"
+    }
+  ]
+}
