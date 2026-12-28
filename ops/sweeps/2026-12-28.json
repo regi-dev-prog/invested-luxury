@@ -1,0 +1,48 @@
+{
+  "sweep": "2026-12-28",
+  "changes": [
+    {
+      "type": "article_text",
+      "article": "best-designer-loafers-investment-2026",
+      "field": "body",
+      "find": "Prada Chocolate Brushed Leather Loafers - $1,200",
+      "replace": "Prada Chocolate Brushed Leather Loafers - $1,270",
+      "substantive": true,
+      "reason": "prada.com US lists the women's Chocolate brushed leather loafers (1D246M) at $1,270",
+      "source": "https://www.prada.com/us/en/p/chocolate-brushed-leather-loafers/1D246M_ULS_F0002_F_G050",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "type": "product_price",
+      "product": "product-gucci-jordaan-suede-loafer",
+      "price": 1090,
+      "reason": "Price unchanged; refreshes priceLastVerified (was empty). gucci.com US lists every women's Jordaan loafer version at $1,090",
+      "source": "https://www.gucci.com/us/en/ca/women/shoes-for-women/loafers-lace-ups-for-women-c-women-shoes-moccasins-and-loafers",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "type": "product_price",
+      "product": "product-khaite-olivia-bag",
+      "price": 2200,
+      "reason": "Price unchanged; refreshes priceLastVerified (was empty). khaite.com US lists the Medium Olivia Hobo at $2,200 full price",
+      "source": "https://khaite.com/search?q=olivia",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "type": "product_price",
+      "product": "product-clearlight-curve-sauna-dome",
+      "price": 1599,
+      "reason": "Price unchanged; refreshes priceLastVerified (was empty). Clearlight shop lists the Curve at $1,599, normally $2,899",
+      "source": "https://shop.infraredsauna.com/products/the-curve%E2%84%A2-sauna-dome",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "type": "product_price",
+      "product": "product-ysl-sac-de-jour-nano",
+      "price": 2950,
+      "reason": "Price unchanged since Dec 7; refreshes priceLastVerified. ysl.com US lists Sac de Jour Nano in smooth leather at $2,950",
+      "source": "https://www.ysl.com/en-us/search?q=sac%20de%20jour",
+      "capturedAt": "2026-12-28"
+    }
+  ]
+}
