@@ -431,6 +431,17 @@
       "type": "article_text",
       "article": "best-home-sauna-2026",
       "field": "body",
+      "find": "List is $6,000 to $7,500, and at checkout Clearlight usually lands $500 to $800 under a comparable Sunlighten Amplify II. That is where the gap starts, not where it ends.",
+      "replace": "List is $7,299 to $7,699 by wood on Clearlight's January 2027 sale ($7,899 to $8,299 regular), close to the dealer midpoint for a comparable Sunlighten Amplify II. Over ten years it still comes out about $150 ahead, and the lifetime warranty is where the real gap sits.",
+      "substantive": true,
+      "reason": "Old list range and checkout gap no longer match January 2027 prices; ten-year totals $8,204 vs $8,358",
+      "source": "https://infraredsauna.com/pricelist",
+      "capturedAt": "2027-01-02"
+    },
+    {
+      "type": "article_text",
+      "article": "best-home-sauna-2026",
+      "field": "body",
       "find": "Here is the arithmetic. A mid-config ",
       "replace": "Here is the arithmetic. A ",
       "substantive": true,
